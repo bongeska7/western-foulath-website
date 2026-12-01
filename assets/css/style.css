@@ -202,6 +202,12 @@ ul { margin: 0; padding: 0; list-style: none; }
   line-height: 1.6;
 }
 
+/* English copy inside the Arabic page */
+.prose--en {
+  margin-top: 10px;
+  text-align: left;
+}
+
 /* Quote block (grey with teal edge) */
 .quote {
   margin: 30px 0 0;
@@ -292,6 +298,39 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .check-list i { color: var(--navy); font-size: 14px; }
 
+.check-list--columns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 20px;
+}
+.check-list--columns li { padding-block: 6px; }
+
+/* ---------- Stats (factory) ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.stats li {
+  padding: 18px 10px;
+  background: var(--white);
+  border-top: 3px solid var(--teal);
+  text-align: center;
+}
+
+.stats strong {
+  display: block;
+  direction: ltr;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--navy);
+}
+
+.stats span { font-size: 13px; color: var(--text-muted); }
+
 /* ---------- Features (why us) ---------- */
 .features {
   display: grid;
@@ -337,6 +376,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   align-items: start;
 }
 .split__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* Image on the start (right) side, text on the end (left) side */
+.split--reverse .split__media { order: -1; }
+.split--reverse { gap: 40px; align-items: center; }
 
 /* ---------- Banner ---------- */
 .banner {
@@ -580,6 +623,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   .site-footer__grid { grid-template-columns: 1fr; }
 
   .feature p { max-width: none; }
+  .split--reverse .split__media { order: 0; }
+  .stats strong { font-size: 22px; }
   .services__ghost { font-size: 38px; }
   .services__heading { margin-top: -18px; }
   .banner__text { font-size: 19px; }
