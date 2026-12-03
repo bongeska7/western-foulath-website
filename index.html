@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>معلومات عنا | شركة فولاذ الغربية للصناعات المعدنية (WESTERN FOULATH)</title>
+  <title>شركة فولاذ الغربية للصناعات المعدنية | WESTERN FOULATH</title>
   <meta name="description" content="شركة فولاذ الغربية للصناعات المعدنية – خبرة ثلاثين عاماً في صناعة الحديد، مصنع على مساحة 30,000 م² في المدينة الصناعية الثالثة بجدة لإنتاج الجسور الحديدية والقطاعات الملحومة والصفائح والهياكل الحديدية.">
   <meta name="theme-color" content="#002e5b">
 
@@ -15,16 +15,22 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=Montserrat:wght@800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/hub.css">
+
+  <!-- Lets CSS hide inactive panels only when the tab script can show them again -->
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+  <a class="skip-link" href="#hub">تخطَّ إلى المحتوى</a>
 
   <!-- ============ Header ============ -->
   <header class="site-header" id="top">
     <div class="container site-header__inner">
-      <a class="site-header__logo" href="#top" aria-label="فولاذ الغربية – الصفحة الرئيسية">
+      <a class="site-header__logo" href="#top" aria-label="فولاذ الغربية – أعلى الصفحة">
         <img src="assets/images/logo.png" alt="شعار شركة فولاذ الغربية" width="64" height="64">
       </a>
+
+      <a class="header-cta" href="#order">اطلب الآن <span class="hub__badge" data-basket-count hidden></span></a>
 
       <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="فتح القائمة">
         <span></span><span></span><span></span>
@@ -32,199 +38,436 @@
 
       <nav class="main-nav" id="main-nav" aria-label="القائمة الرئيسية">
         <ul class="main-nav__list">
-          <li><a href="#top">فولاذ الغربية</a></li>
-          <li><a href="#about" class="is-active">معلومات عنا</a></li>
+          <li><a href="#about" data-nav="about">من نحن</a></li>
           <li class="has-dropdown">
-            <a href="#products">منتجات <i class="fa-solid fa-caret-down" aria-hidden="true"></i></a>
+            <a href="#products" data-nav="products">المنتجات والخدمات <i class="fa-solid fa-caret-down" aria-hidden="true"></i></a>
             <ul class="dropdown">
-              <li><a href="#products">القطاعات الفارغة الملحومة</a></li>
-              <li><a href="#products">الجسور الحديدية</a></li>
-              <li><a href="#products">الزوايا والمبسطات</a></li>
-              <li><a href="#products">القضبان الصماء</a></li>
-              <li><a href="#products">الصفائح والألواح</a></li>
-              <li><a href="#products">شبك الأسوار وملحقاتها</a></li>
-              <li><a href="#products">الشبك المدرفل</a></li>
-              <li><a href="#products">المداد والحلوق</a></li>
-              <li><a href="#products">الألواح المعرّجة</a></li>
-              <li><a href="#products">سلالم الطوارئ</a></li>
-              <li><a href="#products">مجمّعات الهياكل الحديدية</a></li>
+              <li><a href="#products" data-filter="profiles">المقاطع والقضبان</a></li>
+              <li><a href="#products" data-filter="sheets">الصفائح والألواح</a></li>
+              <li><a href="#products" data-filter="mesh">الشبك والأسوار</a></li>
+              <li><a href="#products" data-filter="fabricated">منتجات مصنّعة</a></li>
+              <li><a href="#products" data-filter="all">جميع المنتجات</a></li>
             </ul>
           </li>
-          <li><a href="#services">خدماتنا</a></li>
-          <li><a href="#factory">مصنعنا</a></li>
-          <li><a href="#why-us">لماذا نحن</a></li>
+          <li><a href="#compliance" data-nav="compliance">الجودة والامتثال</a></li>
+          <li><a href="#careers" data-nav="careers">الوظائف</a></li>
           <li><a href="#contact">اتصل بنا</a></li>
+          <li><a href="#order" data-nav="order" class="nav-cta">اطلب الآن</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main id="main">
-    <!-- ============ Page title ============ -->
+  <main>
+    <!-- ============ Page title (heading follows the active hub tab) ============ -->
     <section class="page-title">
       <div class="container">
         <nav class="breadcrumb" aria-label="مسار التنقل">
           <a href="#top">فولاذ الغربية</a>
           <span aria-hidden="true">»</span>
-          <span>معلومات عنا</span>
+          <span data-hub-crumb>من نحن</span>
         </nav>
-        <h1 class="page-title__heading">معلومات عنا</h1>
+        <h1 class="page-title__heading" data-hub-heading>من نحن</h1>
       </div>
     </section>
 
-    <!-- ============ About ============ -->
-    <section class="section" id="about">
-      <div class="container">
-        <h2 class="section-heading">من نحن</h2>
-        <div class="prose">
-          <p>خبرة ثلاثين عاماً في صناعة وتجارة الحديد الوطني أسّست رافداً من روافد التنمية الصناعية والاقتصادية في المملكة العربية السعودية؛ جُمعت فيها الخبرات الفنية والإدارية واستراتيجيات البيع والتسويق، وأُنشئت شركة فولاذ الغربية للصناعات المعدنية، والتي أصبحت بدورها من ركائز الصناعة المحلية المتطورة ودعامةً رئيسية لقطاع الإنشاء والتعمير بشكل عام، وللصناعات المعدنية الوطنية التحويلية بشكل خاص.</p>
-          <p>تهدف الشركة إلى التميّز في إبداع التصميم الهندسي المعاصر ودقة التصنيع، وامتداد الخدمة والمسؤولية إلى ما بعد الاستخدام بأقل التكاليف، للتأكد من أن خدماتها ومنتجاتها تؤدي وظائفها كأمثل الحلول لعقود طويلة. وتستخدم الشركة في تحقيق ذلك أحدث التكنولوجيا في الآلات وتدريب الفنيين. وقد سخّرت المجموعة جزءاً كبيراً من مواردها المالية لتغطية نفقات التأسيس والتشغيل والتطوير قبل التفكير في استرداد الاستثمار طويل الأجل، وذلك لثقتها بالجدوى الاقتصادية بعد تحقيق الهدف.</p>
-          <p>تملك الشركة فروعاً ومكاتب بيع وتسويق تمثّلها في المملكة العربية السعودية والإمارات العربية المتحدة.</p>
-          <p>تطمح الشركة إلى بناء علاقة مع الموردين تماثل علاقتها مع العملاء، وخاصةً الموردين العرب، ويهدف المشروع إلى تقديم خدمات دائمة تعود منافعها على عدد كبير من أبناء المجتمع في الحاضر والمستقبل.</p>
-        </div>
-
-        <div class="prose prose--en" dir="ltr" lang="en">
-          <p>Experts of national steel makers and traders joined together to start this private investment. Western Foulath for Metals Industries Co., Ltd. has been a vital tributary to the Kingdom's industrial and economic growth. Based upon the Group's vast technical experience and a strategy of incremental business expansion, the company was established as a natural extension of this industrial evolutionary process.</p>
-          <p>Now operating from the 3rd Industrial City of Jeddah, on over 30,000 SQM, the company has become one of the cornerstones of the country's sheet metal industries and a major support to the building and construction sectors.</p>
-        </div>
-
-        <blockquote class="quote">
-          رسالة فولاذ الغربية هي الحفاظ على جودة ما نقدّمه، والسعي الدائم إلى تحسينها.
-        </blockquote>
-      </div>
-    </section>
-
-    <!-- ============ Services ============ -->
-    <section class="services" id="services">
-      <div class="container">
-        <header class="services__header">
-          <span class="services__ghost" aria-hidden="true">SERVICES</span>
-          <h2 class="services__heading">الخدمات التي نقدمها</h2>
-        </header>
-
-        <div class="services__grid">
-          <article class="service-card">
-            <h3 class="service-card__title">التصنيع الفولاذي</h3>
-            <p>ننتج تشكيلة واسعة من المنتجات الفولاذية بأعلى درجات الجودة المطابقة للمواصفات العالمية، باستخدام أحدث التقنيات وأمهر الفنيين.</p>
-          </article>
-          <article class="service-card">
-            <h3 class="service-card__title">التصميم الهندسي</h3>
-            <p>نسعى إلى التميّز في إبداع التصميم الهندسي المعاصر ودقة التصنيع، لتقديم منتجات تؤدي وظائفها كأمثل الحلول لعقود طويلة.</p>
-          </article>
-          <article class="service-card">
-            <h3 class="service-card__title">خدمات ما بعد البيع</h3>
-            <p>تمتد خدمتنا ومسؤوليتنا إلى ما بعد الاستخدام وبأقل التكاليف، للتأكد من أن منتجاتنا تواصل أداء وظائفها على أكمل وجه.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Overview ============ -->
-    <section class="section">
-      <div class="container">
-        <blockquote class="quote quote--flush">
-          تواصل مكانة الشركة في السوق نموّها بفضل جودة منتجاتها وخدماتها الممتدة، ونزاهة تعاملاتها التجارية مع عملائها.
-        </blockquote>
-
-        <h2 class="section-heading">سياسة الجودة</h2>
-        <p class="section-subtitle">ندرك أن التخطيط المسبق والتحكم في المواد والآلات والقوى العاملة هي السبيل لتحقيق رسالتنا، ولذلك نلتزم بما يلي:</p>
-
-        <ul class="check-list">
-          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>استخدام مواد خام بأعلى جودة، تُشترى وفق مواصفات محددة مسبقاً من موردين ملتزمين بمستويات الجودة المطلوبة</li>
-          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>توظيف أحدث التقنيات في الآلات والمعدات، بحيث تعكس جميع المشتريات أحدث التطورات المناسبة</li>
-          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>توظيف كوادر مؤهلة ومحفَّزة، مكرّسة لخدمة الشركة وعملائها</li>
-          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>توفير قوى عاملة مستقرة ومدرّبة ومرنة، مع استراتيجية للتدريب وتقييم الأداء على جميع المستويات ضمن نظام إدارة الجودة</li>
-          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>الدقة في قياس الأداء وتحليل العمليات، والبحث عن فرص التحسين</li>
-          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>معالجة المشكلات من مصدرها، واتخاذ الإجراءات الوقائية لمنع تكرارها</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ Why us ============ -->
-    <section class="section section--muted" id="why-us">
-      <div class="container">
-        <h2 class="section-heading">لماذا تختارنا</h2>
-
-        <div class="features">
-          <div class="feature">
-            <h3 class="feature__title"><span class="feature__icon"><i class="fa-solid fa-medal" aria-hidden="true"></i></span>خبرة ثلاثين عاماً</h3>
-            <p>خبرة تمتد لثلاثين عاماً في صناعة وتجارة الحديد الوطني، تجمع الخبرات الفنية والإدارية واستراتيجيات البيع والتسويق.</p>
-          </div>
-          <div class="feature">
-            <h3 class="feature__title"><span class="feature__icon"><i class="fa-solid fa-award" aria-hidden="true"></i></span>جودة عالمية</h3>
-            <p>منتجات فولاذية بأعلى درجات الجودة، مطابقة للمواصفات العالمية.</p>
-          </div>
-          <div class="feature">
-            <h3 class="feature__title"><span class="feature__icon"><i class="fa-solid fa-gears" aria-hidden="true"></i></span>أحدث التقنيات</h3>
-            <p>نوظّف أحدث التقنيات في الآلات والمعدات، ونحرص على مواكبة أحدث التطورات في الصناعة.</p>
-          </div>
-          <div class="feature">
-            <h3 class="feature__title"><span class="feature__icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>كوادر مؤهلة</h3>
-            <p>أمهر الفنيين وقوى عاملة مستقرة ومدرّبة ومرنة، مكرّسة لخدمة عملائنا.</p>
-          </div>
-          <div class="feature">
-            <h3 class="feature__title"><span class="feature__icon"><i class="fa-solid fa-industry" aria-hidden="true"></i></span>طاقة إنتاجية كبيرة</h3>
-            <p>مصنع من أضخم مصانع المنطقة على مساحة تزيد عن 30,000 متر مربع، بطاقة إنتاجية تتجاوز 300,000 طن سنوياً.</p>
-          </div>
-          <div class="feature">
-            <h3 class="feature__title"><span class="feature__icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i></span>النزاهة في التعامل</h3>
-            <p>نبني علاقاتنا مع عملائنا وموردينا على النزاهة والثقة، سعياً إلى أمن وازدهار كل من يرتبط بنا.</p>
+    <!-- ==========================================================
+         Company hub: five sections that switch in place
+         ========================================================== -->
+    <section class="hub" id="hub" aria-label="أقسام الشركة">
+      <div class="hub__rail-wrap">
+        <div class="container">
+          <div class="hub__rail" role="tablist" aria-label="أقسام الشركة">
+            <button class="hub__tab" type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true" data-tab="about">
+              <i class="fa-solid fa-building" aria-hidden="true"></i>
+              <span class="hub__tab-text">
+                <span class="hub__tab-label">من نحن</span>
+                <span class="hub__tab-hint">قصتنا ومصنعنا</span>
+              </span>
+            </button>
+            <button class="hub__tab" type="button" role="tab" id="tab-products" aria-controls="panel-products" aria-selected="false" tabindex="-1" data-tab="products">
+              <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+              <span class="hub__tab-text">
+                <span class="hub__tab-label">المنتجات والخدمات</span>
+                <span class="hub__tab-hint">11 منتجاً فولاذياً</span>
+              </span>
+            </button>
+            <button class="hub__tab" type="button" role="tab" id="tab-compliance" aria-controls="panel-compliance" aria-selected="false" tabindex="-1" data-tab="compliance">
+              <i class="fa-solid fa-clipboard-check" aria-hidden="true"></i>
+              <span class="hub__tab-text">
+                <span class="hub__tab-label">الجودة والامتثال</span>
+                <span class="hub__tab-hint">سياسة الجودة والمعايير</span>
+              </span>
+            </button>
+            <button class="hub__tab" type="button" role="tab" id="tab-careers" aria-controls="panel-careers" aria-selected="false" tabindex="-1" data-tab="careers">
+              <i class="fa-solid fa-helmet-safety" aria-hidden="true"></i>
+              <span class="hub__tab-text">
+                <span class="hub__tab-label">الوظائف</span>
+                <span class="hub__tab-hint">انضم إلى فريقنا</span>
+              </span>
+            </button>
+            <button class="hub__tab hub__tab--cta" type="button" role="tab" id="tab-order" aria-controls="panel-order" aria-selected="false" tabindex="-1" data-tab="order">
+              <i class="fa-solid fa-file-signature" aria-hidden="true"></i>
+              <span class="hub__tab-text">
+                <span class="hub__tab-label">اطلب الآن</span>
+                <span class="hub__tab-hint">عرض سعر أو طلب شراء</span>
+              </span>
+              <span class="hub__badge" data-basket-count hidden></span>
+            </button>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- ============ Products ============ -->
-    <section class="section" id="products">
-      <div class="container">
-        <blockquote class="quote quote--flush">
-          بهذا نضمن تحقيق أعلى معايير جودة المنتجات باستمرار، ونسعى إلى أمن وازدهار كل من يرتبط بنا من عملاء وموردين وموظفين.
-        </blockquote>
-
-        <div class="split">
-          <div class="split__text">
-            <h2 class="section-heading">منتجاتنا</h2>
+      <!-- ========== Panel: About ========== -->
+      <div class="hub__panel is-active" role="tabpanel" id="panel-about" aria-labelledby="tab-about" data-title="من نحن">
+        <div class="section">
+          <div class="container">
+            <h2 class="section-heading">من نحن</h2>
             <div class="prose">
-              <p>ننتج في مصنعنا بالمدينة الصناعية الثالثة بجدة تشكيلة واسعة النطاق من المنتجات الفولاذية لقطاع الإنشاء والتعمير والصناعات المعدنية، تشمل:</p>
+              <p>خبرة ثلاثين عاماً في صناعة وتجارة الحديد الوطني أسّست رافداً من روافد التنمية الصناعية والاقتصادية في المملكة العربية السعودية؛ جُمعت فيها الخبرات الفنية والإدارية واستراتيجيات البيع والتسويق، وأُنشئت شركة فولاذ الغربية للصناعات المعدنية، والتي أصبحت بدورها من ركائز الصناعة المحلية المتطورة ودعامةً رئيسية لقطاع الإنشاء والتعمير بشكل عام، وللصناعات المعدنية الوطنية التحويلية بشكل خاص.</p>
+              <p>تهدف الشركة إلى التميّز في إبداع التصميم الهندسي المعاصر ودقة التصنيع، وامتداد الخدمة والمسؤولية إلى ما بعد الاستخدام بأقل التكاليف، للتأكد من أن خدماتها ومنتجاتها تؤدي وظائفها كأمثل الحلول لعقود طويلة. وتستخدم الشركة في تحقيق ذلك أحدث التكنولوجيا في الآلات وتدريب الفنيين. وقد سخّرت المجموعة جزءاً كبيراً من مواردها المالية لتغطية نفقات التأسيس والتشغيل والتطوير قبل التفكير في استرداد الاستثمار طويل الأجل، وذلك لثقتها بالجدوى الاقتصادية بعد تحقيق الهدف.</p>
+              <p>تملك الشركة فروعاً ومكاتب بيع وتسويق تمثّلها في المملكة العربية السعودية والإمارات العربية المتحدة. وتطمح إلى بناء علاقة مع الموردين تماثل علاقتها مع العملاء، وخاصةً الموردين العرب، ويهدف المشروع إلى تقديم خدمات دائمة تعود منافعها على عدد كبير من أبناء المجتمع في الحاضر والمستقبل.</p>
             </div>
-            <ul class="check-list check-list--columns">
-              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>القطاعات الفارغة الملحومة</li>
-              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>الجسور الحديدية</li>
-              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>الزوايا والمبسطات</li>
-              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>القضبان الصماء</li>
-              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>الصفائح والألواح</li>
-              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>شبك الأسوار وملحقاتها</li>
-              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>الشبك المدرفل</li>
-              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>المداد والحلوق</li>
-              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>الألواح المعرّجة</li>
-              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>سلالم الطوارئ</li>
-              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>مجمّعات الهياكل الحديدية</li>
-            </ul>
+
+            <div class="prose prose--en" dir="ltr" lang="en">
+              <p>Experts of national steel makers and traders joined together to start this private investment. Western Foulath for Metals Industries Co., Ltd. has been a vital tributary to the Kingdom's industrial and economic growth. Based upon the Group's vast technical experience and a strategy of incremental business expansion, the company was established as a natural extension of this industrial evolutionary process.</p>
+            </div>
+
+            <blockquote class="quote">
+              رسالة فولاذ الغربية هي الحفاظ على جودة ما نقدّمه، والسعي الدائم إلى تحسينها.
+            </blockquote>
           </div>
-          <div class="split__media">
-            <img src="assets/images/port-sunset.jpg" alt="رافعات ميناء الشحن عند الغروب" width="1200" height="900" loading="lazy">
+        </div>
+
+        <div class="section section--muted">
+          <div class="container split split--reverse">
+            <div class="split__text">
+              <h2 class="section-heading">مصنعنا</h2>
+              <div class="prose">
+                <p>يُعتبر مصنع شركة فولاذ الغربية واحداً من أضخم المصانع في المنطقة، وتُستخدم فيه أحدث التقنيات وأمهر الفنيين لإنتاج تشكيلة واسعة النطاق من المنتجات الفولاذية بأعلى درجات الجودة، والتي تطابق المواصفات العالمية.</p>
+                <p>وبالرغم من محدودية حجم الطلب المحلي في البداية، استثمرت الشركة في تطوير خطوط إنتاج تزيد طاقتها الإنتاجية المتاحة عن 300,000 طن سنوياً من المنتجات، على مساحة تزيد عن 30,000 متر مربع.</p>
+              </div>
+              <ul class="stats">
+                <li><strong>30</strong><span>عاماً من الخبرة</span></li>
+                <li><strong>+30,000</strong><span>متر مربع مساحة المصنع</span></li>
+                <li><strong>+300,000</strong><span>طن طاقة إنتاجية سنوية</span></li>
+              </ul>
+            </div>
+            <div class="split__media">
+              <img src="assets/images/factory-line.jpg" alt="خط إنتاج في مصنع فولاذ الغربية" width="650" height="447" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="container">
+            <h2 class="section-heading">لماذا تختارنا</h2>
+            <div class="features">
+              <div class="feature">
+                <h3 class="feature__title"><span class="feature__icon"><i class="fa-solid fa-medal" aria-hidden="true"></i></span>خبرة ثلاثين عاماً</h3>
+                <p>خبرة تمتد لثلاثين عاماً في صناعة وتجارة الحديد الوطني، تجمع الخبرات الفنية والإدارية واستراتيجيات البيع والتسويق.</p>
+              </div>
+              <div class="feature">
+                <h3 class="feature__title"><span class="feature__icon"><i class="fa-solid fa-award" aria-hidden="true"></i></span>جودة عالمية</h3>
+                <p>منتجات فولاذية بأعلى درجات الجودة، مطابقة للمواصفات العالمية.</p>
+              </div>
+              <div class="feature">
+                <h3 class="feature__title"><span class="feature__icon"><i class="fa-solid fa-gears" aria-hidden="true"></i></span>أحدث التقنيات</h3>
+                <p>نوظّف أحدث التقنيات في الآلات والمعدات، ونحرص على مواكبة أحدث التطورات في الصناعة.</p>
+              </div>
+              <div class="feature">
+                <h3 class="feature__title"><span class="feature__icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>كوادر مؤهلة</h3>
+                <p>أمهر الفنيين وقوى عاملة مستقرة ومدرّبة ومرنة، مكرّسة لخدمة عملائنا.</p>
+              </div>
+              <div class="feature">
+                <h3 class="feature__title"><span class="feature__icon"><i class="fa-solid fa-industry" aria-hidden="true"></i></span>طاقة إنتاجية كبيرة</h3>
+                <p>مصنع من أضخم مصانع المنطقة على مساحة تزيد عن 30,000 متر مربع، بطاقة إنتاجية تتجاوز 300,000 طن سنوياً.</p>
+              </div>
+              <div class="feature">
+                <h3 class="feature__title"><span class="feature__icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i></span>النزاهة في التعامل</h3>
+                <p>نبني علاقاتنا مع عملائنا وموردينا على النزاهة والثقة، سعياً إلى أمن وازدهار كل من يرتبط بنا.</p>
+              </div>
+            </div>
+
+            <div class="panel-next">
+              <a class="btn btn--outline" href="#products">تصفّح منتجاتنا</a>
+              <a class="btn" href="#order">اطلب عرض سعر</a>
+            </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- ============ Factory ============ -->
-    <section class="section section--muted" id="factory">
-      <div class="container split split--reverse">
-        <div class="split__text">
-          <h2 class="section-heading">مصنعنا</h2>
-          <div class="prose">
-            <p>يُعتبر مصنع شركة فولاذ الغربية واحداً من أضخم المصانع في المنطقة، وتُستخدم فيه أحدث التقنيات وأمهر الفنيين لإنتاج تشكيلة واسعة النطاق من المنتجات الفولاذية بأعلى درجات الجودة، والتي تطابق المواصفات العالمية.</p>
-            <p>وبالرغم من محدودية حجم الطلب المحلي في البداية، استثمرت الشركة في تطوير خطوط إنتاج تزيد طاقتها الإنتاجية المتاحة عن 300,000 طن سنوياً من المنتجات، على مساحة تزيد عن 30,000 متر مربع.</p>
+      <!-- ========== Panel: Products & services ========== -->
+      <div class="hub__panel" role="tabpanel" id="panel-products" aria-labelledby="tab-products" data-title="المنتجات والخدمات">
+        <div class="section">
+          <div class="container">
+            <div class="catalog__head">
+              <div>
+                <h2 class="section-heading">منتجاتنا</h2>
+                <p class="section-subtitle">أضف المنتجات التي تحتاجها إلى طلبك، ثم أرسله من قسم «اطلب الآن».</p>
+              </div>
+              <div class="chips" role="group" aria-label="تصفية المنتجات حسب الفئة" data-product-filters></div>
+            </div>
+
+            <ul class="product-grid" data-product-grid></ul>
           </div>
-          <ul class="stats">
-            <li><strong>30</strong><span>عاماً من الخبرة</span></li>
-            <li><strong>+30,000</strong><span>متر مربع مساحة المصنع</span></li>
-            <li><strong>+300,000</strong><span>طن طاقة إنتاجية سنوية</span></li>
-          </ul>
         </div>
-        <div class="split__media">
-          <img src="assets/images/factory-line.jpg" alt="خط إنتاج في مصنع فولاذ الغربية" width="650" height="447" loading="lazy">
+
+        <!-- Appears once at least one product is in the order -->
+        <div class="basket-bar" data-basket-bar hidden>
+          <div class="container basket-bar__inner">
+            <p><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> <span data-basket-text role="status"></span></p>
+            <a class="btn btn--light" href="#order">متابعة الطلب</a>
+          </div>
+        </div>
+
+        <div class="services">
+          <div class="container">
+            <header class="services__header">
+              <span class="services__ghost" aria-hidden="true">SERVICES</span>
+              <h2 class="services__heading">الخدمات التي نقدمها</h2>
+            </header>
+            <div class="services__grid">
+              <article class="service-card">
+                <h3 class="service-card__title">التصنيع الفولاذي</h3>
+                <p>ننتج تشكيلة واسعة من المنتجات الفولاذية بأعلى درجات الجودة المطابقة للمواصفات العالمية، باستخدام أحدث التقنيات وأمهر الفنيين.</p>
+              </article>
+              <article class="service-card">
+                <h3 class="service-card__title">التصميم الهندسي</h3>
+                <p>نسعى إلى التميّز في إبداع التصميم الهندسي المعاصر ودقة التصنيع، لتقديم منتجات تؤدي وظائفها كأمثل الحلول لعقود طويلة.</p>
+              </article>
+              <article class="service-card">
+                <h3 class="service-card__title">خدمات ما بعد البيع</h3>
+                <p>تمتد خدمتنا ومسؤوليتنا إلى ما بعد الاستخدام وبأقل التكاليف، للتأكد من أن منتجاتنا تواصل أداء وظائفها على أكمل وجه.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== Panel: Compliance ========== -->
+      <div class="hub__panel" role="tabpanel" id="panel-compliance" aria-labelledby="tab-compliance" data-title="الجودة والامتثال">
+        <div class="section">
+          <div class="container compliance">
+            <div class="compliance__main">
+              <h2 class="section-heading">سياسة الجودة</h2>
+              <p class="section-subtitle">ندرك أن التخطيط المسبق والتحكم في المواد والآلات والقوى العاملة هي السبيل لتحقيق رسالتنا. هذه التزاماتنا في كل مرحلة:</p>
+
+              <div class="accordion">
+                <details class="accordion__item" open>
+                  <summary><i class="fa-solid fa-cubes" aria-hidden="true"></i>المواد الخام</summary>
+                  <p>نستخدم مواد خام بأعلى جودة، تُشترى وفق مواصفات محددة مسبقاً، من موردين يُثبتون التزامهم وتوافقهم المستمر مع مستويات الجودة التي نطلبها.</p>
+                </details>
+                <details class="accordion__item">
+                  <summary><i class="fa-solid fa-gears" aria-hidden="true"></i>الآلات والتقنية</summary>
+                  <p>نوظّف أحدث التقنيات ونحافظ عليها في الآلات والمعدات، بحيث تعكس جميع المشتريات أحدث التطورات المناسبة.</p>
+                </details>
+                <details class="accordion__item">
+                  <summary><i class="fa-solid fa-user-gear" aria-hidden="true"></i>القوى العاملة والتدريب</summary>
+                  <p>نوفّر قوى عاملة مستقرة ومدرّبة ومرنة، مكرّسة لخدمة الشركة وعملائها. وتُعدّ استراتيجية التدريب وتقييم الأداء على جميع المستويات جزءاً أساسياً من نظام إدارة الجودة لدينا.</p>
+                </details>
+                <details class="accordion__item">
+                  <summary><i class="fa-solid fa-chart-line" aria-hidden="true"></i>قياس الأداء والتحسين المستمر</summary>
+                  <p>نلتزم بالدقة في قياس الأداء وتحليل العمليات، والبحث عن فرص التحسين، ومعالجة المشكلات من مصدرها، واتخاذ الإجراءات الوقائية المناسبة لمنع تكرارها.</p>
+                </details>
+                <details class="accordion__item">
+                  <summary><i class="fa-solid fa-ruler-combined" aria-hidden="true"></i>مطابقة المنتجات</summary>
+                  <p>ننتج تشكيلة واسعة من المنتجات الفولاذية بأعلى درجات الجودة، والتي تطابق المواصفات العالمية.</p>
+                </details>
+              </div>
+            </div>
+
+            <aside class="compliance__aside">
+              <i class="fa-solid fa-shield-halved compliance__aside-icon" aria-hidden="true"></i>
+              <h3>التزامنا</h3>
+              <p>بهذا نضمن تحقيق أعلى معايير جودة المنتجات باستمرار، ونسعى إلى أمن وازدهار كل من يرتبط بنا من عملاء وموردين وموظفين.</p>
+              <p>تحتاج شهادات المطابقة أو مستندات الجودة لمشروعك؟ أرسل طلبك وسيتواصل معك فريقنا.</p>
+              <a class="btn btn--light" href="#order" data-request="documents">اطلب مستندات الجودة</a>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== Panel: Careers ========== -->
+      <div class="hub__panel" role="tabpanel" id="panel-careers" aria-labelledby="tab-careers" data-title="الوظائف">
+        <div class="section">
+          <div class="container careers">
+            <div class="careers__intro">
+              <h2 class="section-heading">انضم إلى فريق فولاذ الغربية</h2>
+              <div class="prose">
+                <p>سياستنا في الموارد البشرية هي توفير فريق عمل مستقر ومدرّب ومرن. نؤمن بأن أمهر الفنيين هم أساس جودة منتجاتنا، ولذلك نستثمر في التدريب وتقييم الأداء على جميع المستويات.</p>
+                <p>نرحّب دائماً بالكفاءات المؤهلة والمتحمّسة. اختر مجال عملك وأرسل بياناتك، وسنتواصل معك عند توفر فرصة تناسبك.</p>
+              </div>
+
+              <h3 class="careers__areas-title" id="areas-title">مجالات العمل</h3>
+              <div class="chips chips--wrap" role="group" aria-labelledby="areas-title" data-career-areas>
+                <button type="button" class="chip" aria-pressed="false" data-area="الإنتاج والتشغيل"><i class="fa-solid fa-industry" aria-hidden="true"></i>الإنتاج والتشغيل</button>
+                <button type="button" class="chip" aria-pressed="false" data-area="الصيانة الميكانيكية والكهربائية"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>الصيانة الميكانيكية والكهربائية</button>
+                <button type="button" class="chip" aria-pressed="false" data-area="الهندسة والتصميم"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i>الهندسة والتصميم</button>
+                <button type="button" class="chip" aria-pressed="false" data-area="الجودة والفحص"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>الجودة والفحص</button>
+                <button type="button" class="chip" aria-pressed="false" data-area="المبيعات والتسويق"><i class="fa-solid fa-handshake" aria-hidden="true"></i>المبيعات والتسويق</button>
+                <button type="button" class="chip" aria-pressed="false" data-area="المستودعات والنقل"><i class="fa-solid fa-truck" aria-hidden="true"></i>المستودعات والنقل</button>
+                <button type="button" class="chip" aria-pressed="false" data-area="الإدارة والمالية"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>الإدارة والمالية</button>
+              </div>
+            </div>
+
+            <form class="form-card" data-career-form novalidate>
+              <h3 class="form-card__title">طلب التوظيف</h3>
+
+              <div class="field">
+                <label for="c-name">الاسم الكامل</label>
+                <input id="c-name" name="name" type="text" autocomplete="name" required data-error="أدخل اسمك الكامل.">
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="c-phone">رقم الجوال</label>
+                  <input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required data-error="أدخل رقم جوال صحيح من 9 أرقام على الأقل.">
+                </div>
+                <div class="field">
+                  <label for="c-email">البريد الإلكتروني <span class="field__optional">(اختياري)</span></label>
+                  <input id="c-email" name="email" type="email" autocomplete="email" dir="ltr" data-error="أدخل بريداً إلكترونياً صحيحاً أو اتركه فارغاً.">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="c-area">مجال العمل</label>
+                  <select id="c-area" name="area" required data-error="اختر مجال العمل.">
+                    <option value="">اختر المجال</option>
+                    <option>الإنتاج والتشغيل</option>
+                    <option>الصيانة الميكانيكية والكهربائية</option>
+                    <option>الهندسة والتصميم</option>
+                    <option>الجودة والفحص</option>
+                    <option>المبيعات والتسويق</option>
+                    <option>المستودعات والنقل</option>
+                    <option>الإدارة والمالية</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="c-exp">سنوات الخبرة</label>
+                  <select id="c-exp" name="experience">
+                    <option>أقل من سنة</option>
+                    <option>1 – 3 سنوات</option>
+                    <option>3 – 5 سنوات</option>
+                    <option>5 – 10 سنوات</option>
+                    <option>أكثر من 10 سنوات</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="c-about">نبذة عنك <span class="field__optional">(اختياري)</span></label>
+                <textarea id="c-about" name="about" rows="3" placeholder="مؤهلاتك وخبراتك السابقة"></textarea>
+              </div>
+
+              <button class="btn btn--whatsapp btn--block" type="submit"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>أرسل الطلب عبر واتساب</button>
+              <p class="form-card__note">سيفتح واتساب برسالة تتضمن بياناتك. أرفق سيرتك الذاتية في المحادثة قبل الإرسال.</p>
+              <p class="form-status" data-form-status role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== Panel: Order ========== -->
+      <div class="hub__panel" role="tabpanel" id="panel-order" aria-labelledby="tab-order" data-title="اطلب الآن">
+        <div class="section">
+          <div class="container order">
+            <form class="order__form" id="order-form" data-order-form novalidate>
+              <h2 class="section-heading">اطلب منتجاتنا</h2>
+              <p class="section-subtitle">أكمل الخطوات الثلاث، وسيصلنا طلبك عبر واتساب لنرد عليك بعرض السعر أو تأكيد الطلب.</p>
+
+              <fieldset class="step">
+                <legend class="step__title"><span class="step__num">1</span>ماذا تحتاج؟</legend>
+
+                <div class="request-types" role="radiogroup" aria-label="نوع الطلب">
+                  <label class="request-type">
+                    <input type="radio" name="type" value="quote" checked>
+                    <span><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i>عرض سعر</span>
+                  </label>
+                  <label class="request-type">
+                    <input type="radio" name="type" value="purchase">
+                    <span><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>طلب شراء</span>
+                  </label>
+                  <label class="request-type">
+                    <input type="radio" name="type" value="documents">
+                    <span><i class="fa-solid fa-file-shield" aria-hidden="true"></i>مستندات الجودة</span>
+                  </label>
+                </div>
+
+                <div class="field" data-products-field>
+                  <span class="field__label" id="order-products-label">المنتجات</span>
+                  <div class="chips chips--wrap" role="group" aria-labelledby="order-products-label" data-order-products></div>
+                  <p class="field__error" data-products-error hidden>اختر منتجاً واحداً على الأقل.</p>
+                </div>
+              </fieldset>
+
+              <fieldset class="step">
+                <legend class="step__title"><span class="step__num">2</span>تفاصيل الطلب</legend>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="o-qty">الكمية التقريبية</label>
+                    <input id="o-qty" name="quantity" type="number" min="0" step="any" inputmode="decimal" dir="ltr">
+                  </div>
+                  <div class="field">
+                    <label for="o-unit">الوحدة</label>
+                    <select id="o-unit" name="unit">
+                      <option>طن</option>
+                      <option>قطعة</option>
+                      <option>متر طولي</option>
+                      <option>متر مربع</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="o-specs">المواصفات والمقاسات <span class="field__optional">(اختياري)</span></label>
+                  <textarea id="o-specs" name="specs" rows="3" placeholder="مثال: جسور حديدية بطول 12 م، صفائح بسماكة 3 مم"></textarea>
+                </div>
+                <div class="field">
+                  <label for="o-city">مدينة التسليم</label>
+                  <input id="o-city" name="city" type="text" autocomplete="address-level2" required data-error="أدخل مدينة التسليم.">
+                </div>
+              </fieldset>
+
+              <fieldset class="step">
+                <legend class="step__title"><span class="step__num">3</span>بيانات التواصل</legend>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="o-name">الاسم الكامل</label>
+                    <input id="o-name" name="name" type="text" autocomplete="name" required data-error="أدخل اسمك الكامل.">
+                  </div>
+                  <div class="field">
+                    <label for="o-company">اسم الشركة <span class="field__optional">(اختياري)</span></label>
+                    <input id="o-company" name="company" type="text" autocomplete="organization">
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="o-phone">رقم الجوال</label>
+                    <input id="o-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required data-error="أدخل رقم جوال صحيح من 9 أرقام على الأقل.">
+                  </div>
+                  <div class="field">
+                    <label for="o-email">البريد الإلكتروني <span class="field__optional">(اختياري)</span></label>
+                    <input id="o-email" name="email" type="email" autocomplete="email" dir="ltr" data-error="أدخل بريداً إلكترونياً صحيحاً أو اتركه فارغاً.">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="o-notes">ملاحظات <span class="field__optional">(اختياري)</span></label>
+                  <textarea id="o-notes" name="notes" rows="2"></textarea>
+                </div>
+              </fieldset>
+            </form>
+
+            <aside class="order__summary" aria-labelledby="summary-title">
+              <h3 id="summary-title">ملخّص الطلب</h3>
+              <dl class="summary__meta">
+                <div><dt>نوع الطلب</dt><dd data-summary-type>عرض سعر</dd></div>
+              </dl>
+              <ul class="summary__list" data-summary-list></ul>
+              <p class="summary__empty" data-summary-empty>لم تختر أي منتج بعد. اختر من القائمة أو <a href="#products">تصفّح المنتجات</a>.</p>
+
+              <button class="btn btn--whatsapp btn--block" type="submit" form="order-form" data-order-submit><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>أرسل الطلب عبر واتساب</button>
+              <p class="form-card__note">سيفتح واتساب برسالة جاهزة بتفاصيل طلبك إلى رقم الشركة <span dir="ltr">055 935 4781</span>. اضغط «إرسال» في المحادثة لإتمام الطلب.</p>
+              <p class="form-status" data-form-status role="status"></p>
+            </aside>
+          </div>
         </div>
       </div>
     </section>
@@ -299,11 +542,11 @@
       <div class="site-footer__col">
         <h2 class="site-footer__heading">الوصول السريع</h2>
         <ul class="site-footer__links">
-          <li><a href="#about">معلومات عنا</a></li>
-          <li><a href="#products">منتجات</a></li>
-          <li><a href="#services">خدمات</a></li>
-          <li><a href="#factory">مصنعنا</a></li>
-          <li><a href="#why-us">لماذا نحن</a></li>
+          <li><a href="#about">من نحن</a></li>
+          <li><a href="#products">المنتجات والخدمات</a></li>
+          <li><a href="#compliance">الجودة والامتثال</a></li>
+          <li><a href="#careers">الوظائف</a></li>
+          <li><a href="#order">اطلب الآن</a></li>
           <li><a href="#contact">اتصل بنا</a></li>
         </ul>
       </div>
@@ -330,6 +573,6 @@
     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
   </a>
 
-  <script src="assets/js/main.js" defer></script>
+  <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
