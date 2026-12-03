@@ -5,7 +5,7 @@
      that triggered it, so other modules can react (e.g. preselect a filter). */
 
 const TABS = ["about", "products", "compliance", "careers", "order"];
-import { L, forwardKey, backKey } from "../i18n.js";
+import { L, isRTL, forwardKey, backKey } from "../i18n.js";
 
 const SITE_NAME = L("فولاذ الغربية للصناعات المعدنية", "Western Foulath for Metals Industries");
 
@@ -42,6 +42,65 @@ export function initHub() {
     if (tabBox.left < railBox.left) rail.scrollBy({ left: tabBox.left - railBox.left, behavior: "smooth" });
     else if (tabBox.right > railBox.right) rail.scrollBy({ left: tabBox.right - railBox.right, behavior: "smooth" });
   }
+
+  /* Make the sideways scrolling obvious: fades with arrows on the side that
+     has more tabs, a thin progress line, and one gentle peek on first visit. */
+  function setupRailScroll() {
+    const wrap = rail.closest(".hub__rail-wrap");
+    const holder = rail.parentElement;
+    const endSign = isRTL ? -1 : 1; // scrollLeft direction towards the last tab
+    const chevron = (towardsEnd) => (towardsEnd !== isRTL ? "right" : "left");
+
+    holder.insertAdjacentHTML(
+      "beforeend",
+      `<button type="button" class="hub__rail-arrow hub__rail-arrow--start" data-rail-step="-1" tabindex="-1" aria-hidden="true">
+         <span><i class="fa-solid fa-chevron-${chevron(false)}"></i></span>
+       </button>
+       <button type="button" class="hub__rail-arrow hub__rail-arrow--end" data-rail-step="1" tabindex="-1" aria-hidden="true">
+         <span><i class="fa-solid fa-chevron-${chevron(true)}"></i></span>
+       </button>
+       <div class="hub__rail-progress" aria-hidden="true"><span></span></div>`
+    );
+    const thumb = holder.querySelector(".hub__rail-progress span");
+
+    function update() {
+      const max = rail.scrollWidth - rail.clientWidth;
+      const pos = Math.min(max, Math.abs(rail.scrollLeft)); // RTL scrollLeft is negative
+      wrap.classList.toggle("is-scrollable", max > 2);
+      wrap.classList.toggle("can-scroll-start", pos > 2);
+      wrap.classList.toggle("can-scroll-end", pos < max - 2);
+      if (max <= 2) return;
+      const width = (rail.clientWidth * rail.clientWidth) / rail.scrollWidth;
+      thumb.style.width = `${width}px`;
+      thumb.style.marginInlineStart = `${(pos / max) * (rail.clientWidth - width)}px`;
+    }
+
+    holder.addEventListener("click", (e) => {
+      const arrow = e.target.closest("[data-rail-step]");
+      if (!arrow) return;
+      const distance = Number(arrow.dataset.railStep) * endSign * rail.clientWidth * 0.6;
+      rail.scrollBy({ left: distance, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    });
+    rail.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+
+    // First visit on a small screen: slide the rail a little and back.
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem("wf-rail-peek") === "1";
+      sessionStorage.setItem("wf-rail-peek", "1");
+    } catch {
+      /* storage unavailable: peek every time */
+    }
+    if (seen || reduceMotion.matches) return;
+    setTimeout(() => {
+      if (!wrap.classList.contains("can-scroll-end") || Math.abs(rail.scrollLeft) > 2) return;
+      rail.scrollBy({ left: endSign * 90, behavior: "smooth" });
+      setTimeout(() => rail.scrollBy({ left: -endSign * 90, behavior: "smooth" }), 700);
+    }, 900);
+  }
+  setupRailScroll();
 
   function activate(name, { push = false, scroll = false, focusTab = false, trigger = null } = {}) {
     if (!TABS.includes(name)) return;
