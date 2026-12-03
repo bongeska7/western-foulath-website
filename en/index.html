@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Western Foulath for Metals Industries | WESTERN FOULATH</title>
+  <meta name="description" content="Western Foulath for Metals Industries – thirty years in steel, with a 30,000 m² plant in the 3rd Industrial City of Jeddah producing steel beams, welded hollow sections, sheets and steel structures.">
+  <meta name="theme-color" content="#002e5b">
+
+  <link rel="alternate" hreflang="ar" href="https://bongeska7.github.io/western-foulath-website/">
+  <link rel="alternate" hreflang="en" href="https://bongeska7.github.io/western-foulath-website/en/">
+
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=Montserrat:wght@800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/hub.css">
+
+  <!-- Lets CSS hide inactive panels only when the tab script can show them again -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#hub">Skip to content</a>
+
+  <!-- ============ Top bar ============ -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <a class="topbar__item" href="tel:+966559354781"><i class="fa-solid fa-phone" aria-hidden="true"></i>+966 55 935 4781</a>
+      <span class="topbar__item topbar__address"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>3rd Industrial City, Jeddah</span>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a href="../" hreflang="ar" lang="ar" data-lang-switch>العربية</a>
+        <span aria-current="true">English</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="#top" aria-label="Western Foulath – back to top">
+        <img src="../assets/images/logo.png" alt="Western Foulath logo" width="64" height="64">
+      </a>
+
+      <a class="header-cta" href="#order">Order now <span class="hub__badge" data-basket-count hidden></span></a>
+
+      <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main menu">
+        <ul class="main-nav__list">
+          <li><a href="#about" data-nav="about">About us</a></li>
+          <li class="has-dropdown">
+            <a href="#products" data-nav="products">Products &amp; services <i class="fa-solid fa-caret-down" aria-hidden="true"></i></a>
+            <ul class="dropdown">
+              <li><a href="#products" data-filter="profiles">Sections &amp; bars</a></li>
+              <li><a href="#products" data-filter="sheets">Sheets &amp; plates</a></li>
+              <li><a href="#products" data-filter="mesh">Mesh &amp; fencing</a></li>
+              <li><a href="#products" data-filter="fabricated">Fabricated products</a></li>
+              <li><a href="#products" data-filter="all">All products</a></li>
+            </ul>
+          </li>
+          <li><a href="#compliance" data-nav="compliance">Quality &amp; compliance</a></li>
+          <li><a href="#careers" data-nav="careers">Careers</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#order" data-nav="order" class="nav-cta">Order now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ Page title (heading follows the active hub tab) ============ -->
+    <section class="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="#top">Western Foulath</a>
+          <span aria-hidden="true">»</span>
+          <span data-hub-crumb>About us</span>
+        </nav>
+        <h1 class="page-title__heading" data-hub-heading>About us</h1>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         Company hub: five sections that switch in place
+         ========================================================== -->
+    <section class="hub" id="hub" aria-label="Company sections">
+      <div class="hub__rail-wrap">
+        <div class="container">
+          <div class="hub__rail" role="tablist" aria-label="Company sections">
+            <button class="hub__tab" type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true" data-tab="about">
+              <i class="fa-solid fa-building" aria-hidden="true"></i>
+              <span class="hub__tab-text">
+                <span class="hub__tab-label">About us</span>
+                <span class="hub__tab-hint">Our story and factory</span>
+              </span>
+            </button>
+            <button class="hub__tab" type="button" role="tab" id="tab-products" aria-controls="panel-products" aria-selected="false" tabindex="-1" data-tab="products">
+              <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+              <span class="hub__tab-text">
+                <span class="hub__tab-label">Products &amp; services</span>
+                <span class="hub__tab-hint">11 steel products</span>
+              </span>
+            </button>
+            <button class="hub__tab" type="button" role="tab" id="tab-compliance" aria-controls="panel-compliance" aria-selected="false" tabindex="-1" data-tab="compliance">
+              <i class="fa-solid fa-clipboard-check" aria-hidden="true"></i>
+              <span class="hub__tab-text">
+                <span class="hub__tab-label">Quality &amp; compliance</span>
+                <span class="hub__tab-hint">Quality policy and standards</span>
+              </span>
+            </button>
+            <button class="hub__tab" type="button" role="tab" id="tab-careers" aria-controls="panel-careers" aria-selected="false" tabindex="-1" data-tab="careers">
+              <i class="fa-solid fa-helmet-safety" aria-hidden="true"></i>
+              <span class="hub__tab-text">
+                <span class="hub__tab-label">Careers</span>
+                <span class="hub__tab-hint">Join our team</span>
+              </span>
+            </button>
+            <button class="hub__tab hub__tab--cta" type="button" role="tab" id="tab-order" aria-controls="panel-order" aria-selected="false" tabindex="-1" data-tab="order">
+              <i class="fa-solid fa-file-signature" aria-hidden="true"></i>
+              <span class="hub__tab-text">
+                <span class="hub__tab-label">Order now</span>
+                <span class="hub__tab-hint">Quotation or purchase order</span>
+              </span>
+              <span class="hub__badge" data-basket-count hidden></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== Panel: About ========== -->
+      <div class="hub__panel is-active" role="tabpanel" id="panel-about" aria-labelledby="tab-about" data-title="About us">
+        <div class="section">
+          <div class="container">
+            <h2 class="section-heading">About us</h2>
+            <div class="prose">
+              <p>Thirty years of experience in the manufacture and trade of national steel laid the foundation for a vital contributor to industrial and economic development in the Kingdom of Saudi Arabia. Bringing together technical and managerial expertise with sales and marketing strategy, Western Foulath for Metals Industries was established, and has since become one of the pillars of advanced local industry, a major support to the building and construction sector, and in particular to the national metal-processing industries.</p>
+              <p>Experts of national steel makers and traders joined together to start this private investment. Based upon the Group's vast technical experience and a strategy of incremental business expansion, the company was established as a natural extension of this industrial evolutionary process.</p>
+              <p>The company aims to excel in contemporary engineering design and manufacturing precision, and to extend its service and responsibility beyond the point of use at the lowest cost, so that its products and services perform as the best solution for decades. To achieve this it uses the latest machinery and invests in training its technicians. The Group devoted a large share of its financial resources to establishment, operating and development costs before considering a long-term return on investment, confident in the economic case once the goal is achieved.</p>
+              <p>The company has branches and sales and marketing offices in Saudi Arabia and the United Arab Emirates. It aims to build relationships with its suppliers that mirror its relationships with customers, especially with Arab suppliers, and to provide lasting services that benefit many members of the community, now and in the future.</p>
+            </div>
+
+            <blockquote class="quote">
+              The mission of Western Foulath is to maintain, and always strive to improve, the quality of what we do.
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="section section--muted">
+          <div class="container split split--reverse">
+            <div class="split__text">
+              <h2 class="section-heading">Our factory</h2>
+              <div class="prose">
+                <p>Operating from the 3rd Industrial City of Jeddah, the Western Foulath plant is one of the largest in the region. It uses the latest technology and the most skilled technicians to produce a wide range of steel products of the highest quality, conforming to international specifications.</p>
+                <p>Even though local demand was limited at the start, the company invested in production lines with an available capacity of more than 300,000 tons of products per year, on a site of more than 30,000 square metres.</p>
+              </div>
+              <ul class="stats">
+                <li><strong>30</strong><span>years of experience</span></li>
+                <li><strong>30,000+</strong><span>m² factory area</span></li>
+                <li><strong>300,000+</strong><span>tons annual capacity</span></li>
+              </ul>
+            </div>
+            <div class="split__media">
+              <img src="../assets/images/factory-line.jpg" alt="Production line at the Western Foulath factory" width="650" height="447" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="container">
+            <h2 class="section-heading">Why choose us</h2>
+            <div class="features">
+              <div class="feature">
+                <h3 class="feature__title"><span class="feature__icon"><i class="fa-solid fa-medal" aria-hidden="true"></i></span>Thirty years of experience</h3>
+                <p>Three decades in the manufacture and trade of national steel, combining technical, managerial, sales and marketing expertise.</p>
+              </div>
+              <div class="feature">
+                <h3 class="feature__title"><span class="feature__icon"><i class="fa-solid fa-award" aria-hidden="true"></i></span>International quality</h3>
+                <p>Steel products of the highest quality, conforming to international specifications.</p>
+              </div>
+              <div class="feature">
+                <h3 class="feature__title"><span class="feature__icon"><i class="fa-solid fa-gears" aria-hidden="true"></i></span>Latest technology</h3>
+                <p>We employ state-of-the-art machinery and equipment and keep pace with the latest developments in the industry.</p>
+              </div>
+              <div class="feature">
+                <h3 class="feature__title"><span class="feature__icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>Qualified people</h3>
+                <p>Skilled technicians and a stable, well-trained and flexible workforce dedicated to our customers.</p>
+              </div>
+              <div class="feature">
+                <h3 class="feature__title"><span class="feature__icon"><i class="fa-solid fa-industry" aria-hidden="true"></i></span>Large production capacity</h3>
+                <p>One of the region's largest plants, on more than 30,000 m², with a capacity of over 300,000 tons a year.</p>
+              </div>
+              <div class="feature">
+                <h3 class="feature__title"><span class="feature__icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i></span>Integrity in business</h3>
+                <p>We build our relationships with customers and suppliers on integrity and trust, for the prosperity of everyone associated with us.</p>
+              </div>
+            </div>
+
+            <div class="panel-next">
+              <a class="btn btn--outline" href="#products">Browse our products</a>
+              <a class="btn" href="#order">Request a quotation</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== Panel: Products & services ========== -->
+      <div class="hub__panel" role="tabpanel" id="panel-products" aria-labelledby="tab-products" data-title="Products &amp; services">
+        <div class="section">
+          <div class="container">
+            <div class="catalog__head">
+              <div>
+                <h2 class="section-heading">Our products</h2>
+                <p class="section-subtitle">Add the products you need to your order, then send it from “Order now”.</p>
+              </div>
+              <div class="chips" role="group" aria-label="Filter products by category" data-product-filters></div>
+            </div>
+
+            <ul class="product-grid" data-product-grid></ul>
+          </div>
+        </div>
+
+        <!-- Appears once at least one product is in the order -->
+        <div class="basket-bar" data-basket-bar hidden>
+          <div class="container basket-bar__inner">
+            <p><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> <span data-basket-text role="status"></span></p>
+            <a class="btn btn--light" href="#order">Continue to order</a>
+          </div>
+        </div>
+
+        <div class="services">
+          <div class="container">
+            <header class="services__header">
+              <span class="services__ghost" aria-hidden="true">SERVICES</span>
+              <h2 class="services__heading">Our services</h2>
+            </header>
+            <div class="services__grid">
+              <article class="service-card">
+                <h3 class="service-card__title">Steel manufacturing</h3>
+                <p>We produce a wide range of steel products of the highest quality, conforming to international specifications, using the latest technology and the most skilled technicians.</p>
+              </article>
+              <article class="service-card">
+                <h3 class="service-card__title">Engineering design</h3>
+                <p>We strive to excel in contemporary engineering design and manufacturing precision, delivering products that perform as the best solution for decades.</p>
+              </article>
+              <article class="service-card">
+                <h3 class="service-card__title">After-sales service</h3>
+                <p>Our service and responsibility extend beyond the point of use, at the lowest cost, to make sure our products keep performing as they should.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== Panel: Compliance ========== -->
+      <div class="hub__panel" role="tabpanel" id="panel-compliance" aria-labelledby="tab-compliance" data-title="Quality &amp; compliance">
+        <div class="section">
+          <div class="container compliance">
+            <div class="compliance__main">
+              <h2 class="section-heading">Quality policy</h2>
+              <p class="section-subtitle">We recognize that advance planning and the control of materials, machinery and manpower are the means of achieving our mission. These are our commitments at every stage:</p>
+
+              <div class="accordion">
+                <details class="accordion__item" open>
+                  <summary><i class="fa-solid fa-cubes" aria-hidden="true"></i>Raw materials</summary>
+                  <p>We use raw materials of the highest quality, procured in accordance with pre-determined specifications, from suppliers who can demonstrate commitment and consistent conformance to our required quality levels.</p>
+                </details>
+                <details class="accordion__item">
+                  <summary><i class="fa-solid fa-gears" aria-hidden="true"></i>Machinery and technology</summary>
+                  <p>We employ and maintain state-of-the-art technology in terms of machinery and equipment. All machinery purchased reflects the latest appropriate developments.</p>
+                </details>
+                <details class="accordion__item">
+                  <summary><i class="fa-solid fa-user-gear" aria-hidden="true"></i>Manpower and training</summary>
+                  <p>We provide a stable, well-trained and flexible workforce, dedicated to the service of our company and our customers. A strategy for the training and performance evaluation of manpower at all levels is an integral part of our Quality Management System.</p>
+                </details>
+                <details class="accordion__item">
+                  <summary><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Performance measurement and improvement</summary>
+                  <p>We are diligent in performance measurement and process analysis, seeking opportunities for improvement, resolving identified concerns at source and taking preventive action where appropriate so that problems do not recur.</p>
+                </details>
+                <details class="accordion__item">
+                  <summary><i class="fa-solid fa-ruler-combined" aria-hidden="true"></i>Product conformity</summary>
+                  <p>We produce a wide range of steel products of the highest quality, conforming to international specifications.</p>
+                </details>
+              </div>
+            </div>
+
+            <aside class="compliance__aside">
+              <i class="fa-solid fa-shield-halved compliance__aside-icon" aria-hidden="true"></i>
+              <h3>Our commitment</h3>
+              <p>By these means we ensure that the highest standards of product quality are consistently achieved, and seek the security and prosperity of all associated with us: our customers, suppliers and staff alike.</p>
+              <p>Need certificates of conformity or quality documents for your project? Send a request and our team will get back to you.</p>
+              <a class="btn btn--light" href="#order" data-request="documents">Request quality documents</a>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== Panel: Careers ========== -->
+      <div class="hub__panel" role="tabpanel" id="panel-careers" aria-labelledby="tab-careers" data-title="Careers">
+        <div class="section">
+          <div class="container careers">
+            <div class="careers__intro">
+              <h2 class="section-heading">Join the Western Foulath team</h2>
+              <div class="prose">
+                <p>Our policy on manpower is to provide a stable, well-trained and flexible workforce. Skilled technicians are the foundation of our product quality, so we invest in training and performance evaluation at every level.</p>
+                <p>We always welcome qualified and motivated people. Choose your field and send your details, and we will contact you when a suitable opening comes up.</p>
+              </div>
+
+              <h3 class="careers__areas-title" id="areas-title">Fields of work</h3>
+              <div class="chips chips--wrap" role="group" aria-labelledby="areas-title" data-career-areas>
+                <button type="button" class="chip" aria-pressed="false" data-area="Production &amp; operations"><i class="fa-solid fa-industry" aria-hidden="true"></i>Production &amp; operations</button>
+                <button type="button" class="chip" aria-pressed="false" data-area="Mechanical &amp; electrical maintenance"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>Mechanical &amp; electrical maintenance</button>
+                <button type="button" class="chip" aria-pressed="false" data-area="Engineering &amp; design"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i>Engineering &amp; design</button>
+                <button type="button" class="chip" aria-pressed="false" data-area="Quality &amp; inspection"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Quality &amp; inspection</button>
+                <button type="button" class="chip" aria-pressed="false" data-area="Sales &amp; marketing"><i class="fa-solid fa-handshake" aria-hidden="true"></i>Sales &amp; marketing</button>
+                <button type="button" class="chip" aria-pressed="false" data-area="Warehousing &amp; transport"><i class="fa-solid fa-truck" aria-hidden="true"></i>Warehousing &amp; transport</button>
+                <button type="button" class="chip" aria-pressed="false" data-area="Administration &amp; finance"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Administration &amp; finance</button>
+              </div>
+            </div>
+
+            <form class="form-card" data-career-form novalidate>
+              <h3 class="form-card__title">Job application</h3>
+
+              <div class="field">
+                <label for="c-name">Full name</label>
+                <input id="c-name" name="name" type="text" autocomplete="name" required data-error="Enter your full name.">
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="c-phone">Mobile number</label>
+                  <input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required data-error="Enter a valid mobile number with at least 9 digits.">
+                </div>
+                <div class="field">
+                  <label for="c-email">Email <span class="field__optional">(optional)</span></label>
+                  <input id="c-email" name="email" type="email" autocomplete="email" data-error="Enter a valid email address or leave it empty.">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="c-area">Field</label>
+                  <select id="c-area" name="area" required data-error="Choose a field.">
+                    <option value="">Choose a field</option>
+                    <option>Production &amp; operations</option>
+                    <option>Mechanical &amp; electrical maintenance</option>
+                    <option>Engineering &amp; design</option>
+                    <option>Quality &amp; inspection</option>
+                    <option>Sales &amp; marketing</option>
+                    <option>Warehousing &amp; transport</option>
+                    <option>Administration &amp; finance</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="c-exp">Years of experience</label>
+                  <select id="c-exp" name="experience">
+                    <option>Less than 1 year</option>
+                    <option>1–3 years</option>
+                    <option>3–5 years</option>
+                    <option>5–10 years</option>
+                    <option>More than 10 years</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="c-about">About you <span class="field__optional">(optional)</span></label>
+                <textarea id="c-about" name="about" rows="3" placeholder="Your qualifications and previous experience"></textarea>
+              </div>
+
+              <button class="btn btn--whatsapp btn--block" type="submit"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Send application via WhatsApp</button>
+              <p class="form-card__note">WhatsApp opens with your details filled in. Attach your CV in the chat before sending.</p>
+              <p class="form-status" data-form-status role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== Panel: Order ========== -->
+      <div class="hub__panel" role="tabpanel" id="panel-order" aria-labelledby="tab-order" data-title="Order now">
+        <div class="section">
+          <div class="container order">
+            <form class="order__form" id="order-form" data-order-form novalidate>
+              <h2 class="section-heading">Order our products</h2>
+              <p class="section-subtitle">Complete the three steps and your request reaches us on WhatsApp, so we can reply with a quotation or confirm your order.</p>
+
+              <fieldset class="step">
+                <legend class="step__title"><span class="step__num">1</span>What do you need?</legend>
+
+                <div class="request-types" role="radiogroup" aria-label="Request type">
+                  <label class="request-type">
+                    <input type="radio" name="type" value="quote" checked>
+                    <span><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i>Quotation</span>
+                  </label>
+                  <label class="request-type">
+                    <input type="radio" name="type" value="purchase">
+                    <span><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>Purchase order</span>
+                  </label>
+                  <label class="request-type">
+                    <input type="radio" name="type" value="documents">
+                    <span><i class="fa-solid fa-file-shield" aria-hidden="true"></i>Quality documents</span>
+                  </label>
+                </div>
+
+                <div class="field" data-products-field>
+                  <span class="field__label" id="order-products-label">Products</span>
+                  <div class="chips chips--wrap" role="group" aria-labelledby="order-products-label" data-order-products></div>
+                  <p class="field__error" data-products-error hidden>Choose at least one product.</p>
+                </div>
+              </fieldset>
+
+              <fieldset class="step">
+                <legend class="step__title"><span class="step__num">2</span>Order details</legend>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="o-qty">Approximate quantity</label>
+                    <input id="o-qty" name="quantity" type="number" min="0" step="any" inputmode="decimal">
+                  </div>
+                  <div class="field">
+                    <label for="o-unit">Unit</label>
+                    <select id="o-unit" name="unit">
+                      <option>tons</option>
+                      <option>pieces</option>
+                      <option>linear metres</option>
+                      <option>square metres</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="o-specs">Specifications and dimensions <span class="field__optional">(optional)</span></label>
+                  <textarea id="o-specs" name="specs" rows="3" placeholder="e.g. steel beams 12 m long, 3 mm sheets"></textarea>
+                </div>
+                <div class="field">
+                  <label for="o-city">Delivery city</label>
+                  <input id="o-city" name="city" type="text" autocomplete="address-level2" required data-error="Enter the delivery city.">
+                </div>
+              </fieldset>
+
+              <fieldset class="step">
+                <legend class="step__title"><span class="step__num">3</span>Contact details</legend>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="o-name">Full name</label>
+                    <input id="o-name" name="name" type="text" autocomplete="name" required data-error="Enter your full name.">
+                  </div>
+                  <div class="field">
+                    <label for="o-company">Company <span class="field__optional">(optional)</span></label>
+                    <input id="o-company" name="company" type="text" autocomplete="organization">
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="o-phone">Mobile number</label>
+                    <input id="o-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required data-error="Enter a valid mobile number with at least 9 digits.">
+                  </div>
+                  <div class="field">
+                    <label for="o-email">Email <span class="field__optional">(optional)</span></label>
+                    <input id="o-email" name="email" type="email" autocomplete="email" data-error="Enter a valid email address or leave it empty.">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="o-notes">Notes <span class="field__optional">(optional)</span></label>
+                  <textarea id="o-notes" name="notes" rows="2"></textarea>
+                </div>
+              </fieldset>
+            </form>
+
+            <aside class="order__summary" aria-labelledby="summary-title">
+              <h3 id="summary-title">Order summary</h3>
+              <dl class="summary__meta">
+                <div><dt>Request type</dt><dd data-summary-type>Quotation</dd></div>
+              </dl>
+              <ul class="summary__list" data-summary-list></ul>
+              <p class="summary__empty" data-summary-empty>You haven't chosen any products yet. Pick from the list or <a href="#products">browse the products</a>.</p>
+
+              <button class="btn btn--whatsapp btn--block" type="submit" form="order-form" data-order-submit><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Send request via WhatsApp</button>
+              <p class="form-card__note">WhatsApp opens with your request filled in, addressed to the company number +966 55 935 4781. Press Send in the chat to complete it.</p>
+              <p class="form-status" data-form-status role="status"></p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Banner ============ -->
+    <section class="banner">
+      <div class="container">
+        <p class="banner__text">
+          Our top priority is responding to our customers' growing needs.<br>
+          We are trusted, and we work with the largest suppliers around the world.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ Partners ============ -->
+    <section class="partners" aria-label="Our partners">
+      <div class="container partners__inner">
+        <button class="partners__arrow partners__arrow--prev" type="button" aria-label="Previous"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <div class="partners__viewport">
+          <ul class="partners__track">
+            <li><img src="../assets/images/partners/2.jpg" alt="National Iranian Oil Company" width="180" height="96" loading="lazy"></li>
+            <li><img src="../assets/images/partners/Lukoil-logo.png" alt="Lukoil" width="180" height="96" loading="lazy"></li>
+            <li><img src="../assets/images/partners/gazprom-logo.jpg" alt="Gazprom" width="180" height="96" loading="lazy"></li>
+            <li><img src="../assets/images/partners/neftchem-1.png" alt="Neftechem" width="180" height="96" loading="lazy"></li>
+            <li><img src="../assets/images/partners/idc.jpg" alt="IDC" width="180" height="96" loading="lazy"></li>
+            <li><img src="../assets/images/partners/Rosneft-logo.jpg" alt="Rosneft" width="180" height="96" loading="lazy"></li>
+            <li><img src="../assets/images/partners/North-Oil-Iraq.jpg" alt="North Oil Company – Iraq" width="180" height="96" loading="lazy"></li>
+            <li><img src="../assets/images/partners/Turkemngas.png" alt="Turkmengaz" width="180" height="96" loading="lazy"></li>
+            <li><img src="../assets/images/partners/bashneft.jpg" alt="Bashneft" width="180" height="96" loading="lazy"></li>
+            <li><img src="../assets/images/partners/neftchem.png" alt="NefteChemService" width="180" height="96" loading="lazy"></li>
+            <li><img src="../assets/images/partners/Tatneft-Logo.jpg" alt="Tatneft" width="180" height="96" loading="lazy"></li>
+          </ul>
+        </div>
+        <button class="partners__arrow partners__arrow--next" type="button" aria-label="Next"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="contact" id="contact">
+      <div class="container contact__grid">
+        <div class="office">
+          <h3 class="office__title">Head office – Jeddah</h3>
+          <p class="office__line"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Block 2837, 3rd Industrial City, Jeddah 22771 – Saudi Arabia</p>
+          <p class="office__line"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><a href="tel:+966559354781">Tel: +966 55 935 4781</a></p>
+          <p class="office__line"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/966559354781" target="_blank" rel="noopener">WhatsApp: +966 55 935 4781</a></p>
+          <p class="office__line"><i class="fa-solid fa-building" aria-hidden="true"></i>We have branches and sales offices in Saudi Arabia and the United Arab Emirates.</p>
+
+          <h3 class="office__title office__title--alt" dir="rtl" lang="ar">شركة فولاذ الغربية للصناعات المعدنية المحدودة</h3>
+          <p class="office__line" dir="rtl" lang="ar">بلوك 2837، المدينة الصناعية الثالثة، جدة 22771 – المملكة العربية السعودية</p>
+        </div>
+
+        <div class="contact__map">
+          <iframe
+            title="Western Foulath location on the map"
+            src="https://maps.google.com/maps?q=3rd%20Industrial%20City%20Jeddah%20Saudi%20Arabia&z=13&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <img src="../assets/images/logo-white.png" alt="Western Foulath logo" width="110" height="110" loading="lazy">
+        <p>Western Foulath for Metals Industries: thirty years in the manufacture and trade of national steel, a pillar of local industry and a major support to the building and construction sector. Based in the 3rd Industrial City, Jeddah.</p>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Quick links</h2>
+        <ul class="site-footer__links">
+          <li><a href="#about">About us</a></li>
+          <li><a href="#products">Products &amp; services</a></li>
+          <li><a href="#compliance">Quality &amp; compliance</a></li>
+          <li><a href="#careers">Careers</a></li>
+          <li><a href="#order">Order now</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Contact us</h2>
+        <ul class="site-footer__contact">
+          <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Block 2837, 3rd Industrial City, Jeddah 22771</li>
+          <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+966559354781">+966 55 935 4781</a></li>
+          <li><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/966559354781" target="_blank" rel="noopener">Message us on WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <div class="container">
+        <p>Copyright © <span data-year>2026</span> Western Foulath for Metals Industries Co., Ltd. All rights reserved</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp button -->
+  <a class="whatsapp-float" href="https://wa.me/966559354781" target="_blank" rel="noopener" aria-label="Contact us on WhatsApp">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  </a>
+
+  <script type="module" src="../assets/js/main.js"></script>
+</body>
+</html>

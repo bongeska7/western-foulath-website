@@ -2,6 +2,7 @@
    Remembered in this browser so a reload does not lose the selection. */
 
 import { PRODUCTS, productById } from "../data/products.js";
+import { L } from "../i18n.js";
 
 const STORAGE_KEY = "wf-order-items";
 const listeners = new Set();
@@ -52,10 +53,16 @@ export const basket = {
   },
 };
 
-/** Arabic count of products with the correct number agreement. */
-export function productCount(n) {
-  if (n === 1) return "منتج واحد";
-  if (n === 2) return "منتجان";
-  if (n >= 3 && n <= 10) return `${n} منتجات`;
-  return `${n} منتجاً`;
+/** Label and aria-label for an "add to order" toggle (product cards, gallery). */
+export function addButtonContent(product) {
+  const inOrder = basket.has(product.id);
+  return {
+    html: inOrder
+      ? `<i class="fa-solid fa-check" aria-hidden="true"></i>${L("في طلبك", "In your order")}`
+      : `<i class="fa-solid fa-plus" aria-hidden="true"></i>${L("أضف إلى الطلب", "Add to order")}`,
+    label: inOrder
+      ? L(`إزالة ${product.name} من الطلب`, `Remove ${product.name} from order`)
+      : L(`أضف ${product.name} إلى الطلب`, `Add ${product.name} to order`),
+    inOrder,
+  };
 }

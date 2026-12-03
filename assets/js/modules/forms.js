@@ -1,5 +1,7 @@
 /* Shared form helpers: inline validation and sending through WhatsApp. */
 
+import { L } from "../i18n.js";
+
 export const WHATSAPP_NUMBER = "966559354781";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -7,7 +9,7 @@ const SKIP_TYPES = ["radio", "checkbox", "button", "submit", "hidden"];
 
 function checkField(el) {
   const value = el.value.trim();
-  if (el.required && !value) return el.dataset.error || "هذا الحقل مطلوب.";
+  if (el.required && !value) return el.dataset.error || L("هذا الحقل مطلوب.", "This field is required.");
   if (el.type === "tel" && value && value.replace(/\D/g, "").length < 9) return el.dataset.error;
   if (el.type === "email" && value && !EMAIL_RE.test(value)) return el.dataset.error;
   return "";

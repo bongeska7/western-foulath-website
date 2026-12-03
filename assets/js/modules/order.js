@@ -2,13 +2,14 @@
    live summary, validation and sending the order through WhatsApp. */
 
 import { PRODUCTS } from "../data/products.js";
-import { basket, productCount } from "./basket.js";
+import { L, productCount } from "../i18n.js";
+import { basket } from "./basket.js";
 import { validateForm, enableLiveValidation, sendViaWhatsApp } from "./forms.js";
 
 const TYPE_LABELS = {
-  quote: "عرض سعر",
-  purchase: "طلب شراء",
-  documents: "مستندات الجودة",
+  quote: L("عرض سعر", "Quotation"),
+  purchase: L("طلب شراء", "Purchase order"),
+  documents: L("مستندات الجودة", "Quality documents"),
 };
 
 export function initOrder() {
@@ -57,7 +58,7 @@ export function initOrder() {
         (p) => `
         <li>
           <span>${p.name}</span>
-          <button type="button" class="summary__remove" data-remove="${p.id}" aria-label="إزالة ${p.name} من الطلب">
+          <button type="button" class="summary__remove" data-remove="${p.id}" aria-label="${L(`إزالة ${p.name} من الطلب`, `Remove ${p.name} from order`)}">
             <i class="fa-solid fa-xmark" aria-hidden="true"></i>
           </button>
         </li>`
@@ -68,7 +69,7 @@ export function initOrder() {
     badges.forEach((badge) => {
       badge.hidden = basket.size === 0;
       badge.textContent = basket.size;
-      badge.setAttribute("aria-label", `في الطلب ${productCount(basket.size)}`);
+      badge.setAttribute("aria-label", L(`في الطلب ${productCount(basket.size)}`, `${productCount(basket.size)} in order`));
     });
 
     if (basket.size > 0) showProductsError(false);
@@ -117,21 +118,24 @@ export function initOrder() {
     const products = basket.list().map((p) => `- ${p.name}`);
 
     sendViaWhatsApp([
-      "طلب جديد من موقع فولاذ الغربية",
-      `نوع الطلب: ${TYPE_LABELS[requestType()]}`,
-      products.length ? `المنتجات:\n${products.join("\n")}` : "",
-      value("quantity") ? `الكمية التقريبية: ${value("quantity")} ${value("unit")}` : "",
-      value("specs") ? `المواصفات: ${value("specs")}` : "",
-      `مدينة التسليم: ${value("city")}`,
+      L("طلب جديد من موقع فولاذ الغربية", "New request from the Western Foulath website"),
+      `${L("نوع الطلب", "Request type")}: ${TYPE_LABELS[requestType()]}`,
+      products.length ? `${L("المنتجات", "Products")}:\n${products.join("\n")}` : "",
+      value("quantity") ? `${L("الكمية التقريبية", "Approx. quantity")}: ${value("quantity")} ${value("unit")}` : "",
+      value("specs") ? `${L("المواصفات", "Specifications")}: ${value("specs")}` : "",
+      `${L("مدينة التسليم", "Delivery city")}: ${value("city")}`,
       "",
-      `الاسم: ${value("name")}`,
-      value("company") ? `الشركة: ${value("company")}` : "",
-      `الجوال: ${value("phone")}`,
-      value("email") ? `البريد: ${value("email")}` : "",
-      value("notes") ? `ملاحظات: ${value("notes")}` : "",
+      `${L("الاسم", "Name")}: ${value("name")}`,
+      value("company") ? `${L("الشركة", "Company")}: ${value("company")}` : "",
+      `${L("الجوال", "Mobile")}: ${value("phone")}`,
+      value("email") ? `${L("البريد", "Email")}: ${value("email")}` : "",
+      value("notes") ? `${L("ملاحظات", "Notes")}: ${value("notes")}` : "",
     ]);
 
-    status.textContent = "فتحنا واتساب برسالة طلبك. اضغط «إرسال» في المحادثة لإتمام الطلب.";
+    status.textContent = L(
+      "فتحنا واتساب برسالة طلبك. اضغط «إرسال» في المحادثة لإتمام الطلب.",
+      "WhatsApp is open with your request. Press Send in the chat to complete it."
+    );
   });
 
   syncType();

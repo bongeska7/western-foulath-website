@@ -62,6 +62,44 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .skip-link:focus { inset-inline-start: 0; }
 
+/* ---------- Top bar (contact + language switch) ---------- */
+.topbar {
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 38px;
+}
+
+.topbar__item { display: inline-flex; align-items: center; gap: 7px; }
+.topbar__item i { color: var(--teal-light, #6cc0d4); }
+a.topbar__item:hover { color: var(--white); }
+
+.lang-switch {
+  display: inline-flex;
+  margin-inline-start: auto;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.lang-switch > * {
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lang-switch [aria-current="true"] { background: var(--white); color: var(--navy); }
+.lang-switch a { color: var(--white); transition: background 0.2s; }
+.lang-switch a:hover { background: var(--teal); }
+.lang-switch a:focus-visible { outline: 3px solid var(--teal-light, #6cc0d4); outline-offset: -3px; }
+
 /* ---------- Header ---------- */
 .site-header {
   position: sticky;
@@ -475,13 +513,12 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-weight: 700;
   color: var(--navy);
 }
-.office__title--en {
+.office__title--alt {
   margin-top: 28px;
   padding-top: 24px;
   border-top: 1px solid #e5e5e5;
-  font-family: var(--font-latin);
   font-size: 14px;
-  text-align: left;
+  text-align: start;
 }
 
 .office__line {
@@ -557,7 +594,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .whatsapp-float {
   position: fixed;
   bottom: 20px;
-  left: 20px;
+  inset-inline-end: 20px;
   z-index: 60;
   width: 52px;
   height: 52px;
@@ -629,5 +666,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .services__heading { margin-top: -18px; }
   .banner__text { font-size: 19px; }
   .contact::before { background-size: 90%; }
-  .whatsapp-float { width: 46px; height: 46px; font-size: 26px; bottom: 14px; left: 14px; }
+  .topbar__address { display: none; }
+  .whatsapp-float { width: 46px; height: 46px; font-size: 26px; bottom: 14px; inset-inline-end: 14px; }
 }

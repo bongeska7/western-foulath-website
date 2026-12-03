@@ -1,6 +1,7 @@
 /* Careers panel: work-area chips synced with the form, and sending the
    application through WhatsApp. */
 
+import { L } from "../i18n.js";
 import { validateForm, enableLiveValidation, sendViaWhatsApp } from "./forms.js";
 
 export function initCareers() {
@@ -44,17 +45,20 @@ export function initCareers() {
 
     const value = (name) => form.elements[name].value.trim();
     sendViaWhatsApp([
-      "طلب توظيف من موقع فولاذ الغربية",
-      `الاسم: ${value("name")}`,
-      `الجوال: ${value("phone")}`,
-      value("email") ? `البريد: ${value("email")}` : "",
-      `مجال العمل: ${value("area")}`,
-      `سنوات الخبرة: ${value("experience")}`,
-      value("about") ? `نبذة: ${value("about")}` : "",
+      L("طلب توظيف من موقع فولاذ الغربية", "Job application from the Western Foulath website"),
+      `${L("الاسم", "Name")}: ${value("name")}`,
+      `${L("الجوال", "Mobile")}: ${value("phone")}`,
+      value("email") ? `${L("البريد", "Email")}: ${value("email")}` : "",
+      `${L("مجال العمل", "Field")}: ${value("area")}`,
+      `${L("سنوات الخبرة", "Experience")}: ${value("experience")}`,
+      value("about") ? `${L("نبذة", "About me")}: ${value("about")}` : "",
       "",
-      "(سأرفق سيرتي الذاتية في هذه المحادثة)",
+      L("(سأرفق سيرتي الذاتية في هذه المحادثة)", "(I will attach my CV in this chat)"),
     ]);
 
-    status.textContent = "فتحنا واتساب برسالة طلبك. أرفق سيرتك الذاتية ثم اضغط «إرسال».";
+    status.textContent = L(
+      "فتحنا واتساب برسالة طلبك. أرفق سيرتك الذاتية ثم اضغط «إرسال».",
+      "WhatsApp is open with your application. Attach your CV, then press Send."
+    );
   });
 }

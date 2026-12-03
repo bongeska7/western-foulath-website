@@ -1,12 +1,25 @@
 /* Products panel: category filter, product cards and "add to order" buttons. */
 
-import { CATEGORIES, PRODUCTS } from "../data/products.js";
-import { basket, productCount } from "./basket.js";
+import { CATEGORIES, PRODUCTS, productById } from "../data/products.js";
+import { L, productCount } from "../i18n.js";
+import { basket, addButtonContent } from "./basket.js";
+import { openGallery } from "./gallery.js";
+
+/* Photo (opens the gallery) when the product has images, otherwise a large icon. */
+function mediaTemplate(p) {
+  const count = p.images?.length || 0;
+  if (!count) return `<span class="product-card__media product-card__media--icon">${p.icon}</span>`;
+  return `
+    <button type="button" class="product-card__media" data-gallery="${p.id}" aria-label="${L(`عرض صور ${p.name}`, `View photos of ${p.name}`)} (${count})">
+      <img src="${p.images[0]}" alt="" loading="lazy">
+      <span class="product-card__count"><i class="fa-regular fa-images" aria-hidden="true"></i>${count}</span>
+    </button>`;
+}
 
 function cardTemplate(p) {
   return `
     <li class="product-card" data-category="${p.category}">
-      <span class="product-card__icon">${p.icon}</span>
+      ${mediaTemplate(p)}
       <h3 class="product-card__name">${p.name}</h3>
       <p class="product-card__desc">${p.desc}</p>
       <button type="button" class="product-card__add" data-add="${p.id}"></button>
@@ -41,24 +54,24 @@ export function initCatalog() {
   });
 
   grid.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-add]");
-    if (btn) basket.toggle(btn.dataset.add);
+    const addBtn = e.target.closest("[data-add]");
+    if (addBtn) basket.toggle(addBtn.dataset.add);
+
+    const photoBtn = e.target.closest("[data-gallery]");
+    if (photoBtn) openGallery(productById(photoBtn.dataset.gallery));
   });
 
   basket.subscribe(() => {
     grid.querySelectorAll("[data-add]").forEach((btn) => {
-      const product = PRODUCTS.find((p) => p.id === btn.dataset.add);
-      const inOrder = basket.has(product.id);
+      const { html, label, inOrder } = addButtonContent(productById(btn.dataset.add));
       btn.classList.toggle("is-added", inOrder);
-      btn.innerHTML = inOrder
-        ? '<i class="fa-solid fa-check" aria-hidden="true"></i>في طلبك'
-        : '<i class="fa-solid fa-plus" aria-hidden="true"></i>أضف إلى الطلب';
-      btn.setAttribute("aria-label", inOrder ? `إزالة ${product.name} من الطلب` : `أضف ${product.name} إلى الطلب`);
+      btn.innerHTML = html;
+      btn.setAttribute("aria-label", label);
     });
 
     if (bar) {
       bar.hidden = basket.size === 0;
-      barText.textContent = `في طلبك ${productCount(basket.size)}`;
+      barText.textContent = L(`في طلبك ${productCount(basket.size)}`, `${productCount(basket.size)} in your order`);
     }
   });
 

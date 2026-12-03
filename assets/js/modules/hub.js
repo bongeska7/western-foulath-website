@@ -5,7 +5,9 @@
      that triggered it, so other modules can react (e.g. preselect a filter). */
 
 const TABS = ["about", "products", "compliance", "careers", "order"];
-const SITE_NAME = "فولاذ الغربية للصناعات المعدنية";
+import { L, forwardKey, backKey } from "../i18n.js";
+
+const SITE_NAME = L("فولاذ الغربية للصناعات المعدنية", "Western Foulath for Metals Industries");
 
 export function initHub() {
   const hub = document.getElementById("hub");
@@ -64,6 +66,8 @@ export function initHub() {
     if (crumb) crumb.textContent = title;
     document.title = `${title} | ${SITE_NAME}`;
     navLinks.forEach((link) => link.classList.toggle("is-active", link.dataset.nav === name));
+    // Switching language keeps the visitor on the same section.
+    document.querySelectorAll("[data-lang-switch]").forEach((link) => { link.hash = name; });
 
     if (push && location.hash !== `#${name}`) history.pushState({ tab: name }, "", `#${name}`);
     if (scroll) scrollToHub();
@@ -89,12 +93,12 @@ export function initHub() {
     });
   });
 
-  // Arrow-key navigation along the rail (RTL: left arrow moves forward)
+  // Arrow-key navigation along the rail, following the reading direction
   hub.querySelector('[role="tablist"]').addEventListener("keydown", (e) => {
     const i = tabs.findIndex((t) => t.dataset.tab === current);
     let next = null;
-    if (e.key === "ArrowLeft") next = (i + 1) % tabs.length;
-    if (e.key === "ArrowRight") next = (i - 1 + tabs.length) % tabs.length;
+    if (e.key === forwardKey) next = (i + 1) % tabs.length;
+    if (e.key === backKey) next = (i - 1 + tabs.length) % tabs.length;
     if (e.key === "Home") next = 0;
     if (e.key === "End") next = tabs.length - 1;
     if (next === null) return;
