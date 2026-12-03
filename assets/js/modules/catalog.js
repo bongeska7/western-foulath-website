@@ -1,9 +1,10 @@
-/* Products panel: category filter, product cards and "add to order" buttons. */
+/* Products panel: category filter and product cards.
+   Each card links to a WhatsApp chat that already names the product. */
 
 import { CATEGORIES, PRODUCTS, productById } from "../data/products.js";
-import { L, productCount } from "../i18n.js";
-import { basket, addButtonContent } from "./basket.js";
+import { L } from "../i18n.js";
 import { openGallery } from "./gallery.js";
+import { productEnquiryLink } from "./whatsapp.js";
 
 /* Photo (opens the gallery) when the product has images, otherwise a large icon. */
 function mediaTemplate(p) {
@@ -22,7 +23,10 @@ function cardTemplate(p) {
       ${mediaTemplate(p)}
       <h3 class="product-card__name">${p.name}</h3>
       <p class="product-card__desc">${p.desc}</p>
-      <button type="button" class="product-card__add" data-add="${p.id}"></button>
+      <a class="product-card__ask" href="${productEnquiryLink(p)}" target="_blank" rel="noopener"
+         aria-label="${L(`اسأل عن ${p.name} عبر واتساب`, `Ask about ${p.name} on WhatsApp`)}">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>${L("اسأل عبر واتساب", "Ask on WhatsApp")}
+      </a>
     </li>`;
 }
 
@@ -30,9 +34,6 @@ export function initCatalog() {
   const grid = document.querySelector("[data-product-grid]");
   const filters = document.querySelector("[data-product-filters]");
   if (!grid || !filters) return;
-
-  const bar = document.querySelector("[data-basket-bar]");
-  const barText = document.querySelector("[data-basket-text]");
 
   filters.innerHTML = CATEGORIES.map(
     (c) => `<button type="button" class="chip" aria-pressed="${c.id === "all"}" data-filter="${c.id}">${c.label}</button>`
@@ -54,25 +55,8 @@ export function initCatalog() {
   });
 
   grid.addEventListener("click", (e) => {
-    const addBtn = e.target.closest("[data-add]");
-    if (addBtn) basket.toggle(addBtn.dataset.add);
-
     const photoBtn = e.target.closest("[data-gallery]");
     if (photoBtn) openGallery(productById(photoBtn.dataset.gallery));
-  });
-
-  basket.subscribe(() => {
-    grid.querySelectorAll("[data-add]").forEach((btn) => {
-      const { html, label, inOrder } = addButtonContent(productById(btn.dataset.add));
-      btn.classList.toggle("is-added", inOrder);
-      btn.innerHTML = html;
-      btn.setAttribute("aria-label", label);
-    });
-
-    if (bar) {
-      bar.hidden = basket.size === 0;
-      barText.textContent = L(`في طلبك ${productCount(basket.size)}`, `${productCount(basket.size)} in your order`);
-    }
   });
 
   // A header dropdown link can open this panel already filtered.

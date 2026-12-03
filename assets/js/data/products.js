@@ -40,6 +40,7 @@ export const PRODUCTS = [
     category: "profiles",
     name: L("الأعمدة والجسور", "Columns & beams"),
     desc: L("أعمدة وجسور حاملة للأسقف والهياكل الإنشائية.", "Load-bearing columns and beams for roofs and structural frames."),
+    images: photos("beams", 2),
     icon: svg('<path d="M11 8h26v6H27v20h10v6H11v-6h10V14H11z"/>'),
   },
   {
@@ -47,6 +48,7 @@ export const PRODUCTS = [
     category: "profiles",
     name: L("الزوايا والمبسطات", "Angles & flat bars"),
     desc: L("زوايا ومبسطات فولاذية لأعمال التصنيع والتثبيت.", "Steel angles and flat bars for fabrication and fixing."),
+    images: photos("angles-flats", 1),
     icon: svg('<path d="M10 8h6v24h22v6H10z"/><path d="M26 12h14v4H26z"/>'),
   },
   {
@@ -54,6 +56,7 @@ export const PRODUCTS = [
     category: "profiles",
     name: L("القضبان الصماء", "Solid bars"),
     desc: L("قضبان فولاذية مصمتة لأعمال التصنيع والتشكيل.", "Solid steel bars for fabrication and forming."),
+    images: photos("solid-bars", 1),
     icon: svg('<circle cx="24" cy="24" r="14" fill="currentColor" fill-opacity=".12"/><circle cx="24" cy="24" r="14"/>'),
   },
   {
@@ -88,6 +91,7 @@ export const PRODUCTS = [
     category: "profiles",
     name: L("المداد والحلوق", "Purlins & frames"),
     desc: L("مدادات فولاذية لهياكل الأسقف والجدران، وحلوق للأبواب.", "Steel purlins for roof and wall framing, and door frames."),
+    images: photos("purlins-frames", 1),
     icon: svg('<path d="M34 9H14v30h20"/><path d="M34 9v6M34 39v-6"/>'),
   },
   {
@@ -95,6 +99,7 @@ export const PRODUCTS = [
     category: "sheets",
     name: L("الألواح المعرّجة", "Corrugated sheets"),
     desc: L("ألواح للأسقف والجدران والمستودعات.", "Sheets for roofing, cladding and warehouses."),
+    images: photos("corrugated", 1),
     icon: svg('<path d="M5 28c3.2-8 6.4-8 9.6 0s6.4 8 9.6 0 6.4-8 9.6 0 6.4 8 9.6 0"/><path d="M5 34c3.2-8 6.4-8 9.6 0s6.4 8 9.6 0 6.4-8 9.6 0 6.4 8 9.6 0" stroke-opacity=".4"/>'),
   },
   {
@@ -102,6 +107,7 @@ export const PRODUCTS = [
     category: "fabricated",
     name: L("مجمّعات الهياكل الحديدية", "Steel fabricated assemblies"),
     desc: L("هياكل فولاذية مجمّعة حسب المخططات الهندسية.", "Steel structures assembled to engineering drawings."),
+    images: photos("steel-structures", 2),
     icon: svg('<path d="M6 38h36M8 38V20l16-10 16 10v18"/><path d="M8 20h32M8 20l8 18 8-28 8 28 8-18" stroke-width="1.5"/>'),
   },
   {
@@ -109,6 +115,7 @@ export const PRODUCTS = [
     category: "fabricated",
     name: L("سلالم الطوارئ", "Emergency stairs"),
     desc: L("سلالم فولاذية للإخلاء والوصول الآمن.", "Steel stairs for evacuation and safe access."),
+    images: photos("emergency-stairs", 2),
     icon: svg('<path d="M6 42h8v-8h8v-8h8v-8h8v-8h4"/><path d="M10 34l28-28" stroke-opacity=".4"/>'),
   },
 ];

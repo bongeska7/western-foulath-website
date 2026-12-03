@@ -1,8 +1,10 @@
 /* Product photo gallery: a full-screen <dialog> with previous/next, thumbnails,
-   keyboard arrows (follow the reading direction), swipe, and Esc to close. */
+   keyboard arrows (follow the reading direction), swipe, and Esc to close.
+   Photos from Wikimedia Commons show their credit under the image. */
 
 import { L, isRTL, forwardKey, backKey } from "../i18n.js";
-import { basket, addButtonContent } from "./basket.js";
+import { creditFor } from "../data/photo-credits.js";
+import { productEnquiryLink } from "./whatsapp.js";
 
 let dialog = null;
 let state = { product: null, index: 0 };
@@ -23,14 +25,19 @@ function build() {
       <button type="button" class="lightbox__nav" data-step="-1" aria-label="${L("الصورة السابقة", "Previous photo")}">
         <i class="fa-solid fa-chevron-${isRTL ? "right" : "left"}" aria-hidden="true"></i>
       </button>
-      <img class="lightbox__img" alt="">
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" alt="">
+        <figcaption class="lightbox__credit"></figcaption>
+      </figure>
       <button type="button" class="lightbox__nav" data-step="1" aria-label="${L("الصورة التالية", "Next photo")}">
         <i class="fa-solid fa-chevron-${isRTL ? "left" : "right"}" aria-hidden="true"></i>
       </button>
     </div>
     <div class="lightbox__footer">
       <ul class="lightbox__thumbs"></ul>
-      <button type="button" class="btn btn--light lightbox__add" data-add-current></button>
+      <a class="btn btn--whatsapp lightbox__ask" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>${L("اسأل عبر واتساب", "Ask on WhatsApp")}
+      </a>
     </div>`;
   document.body.appendChild(dialog);
 
@@ -40,7 +47,6 @@ function build() {
     if (step) show(state.index + Number(step.dataset.step));
     const thumb = e.target.closest("[data-thumb]");
     if (thumb) show(Number(thumb.dataset.thumb));
-    if (e.target.closest("[data-add-current]")) basket.toggle(state.product.id);
   });
 
   dialog.addEventListener("keydown", (e) => {
@@ -62,15 +68,14 @@ function build() {
   });
 
   dialog.addEventListener("close", () => document.body.classList.remove("has-lightbox"));
-  basket.subscribe(syncAddButton);
 }
 
-function syncAddButton() {
-  if (!dialog || !state.product) return;
-  const btn = dialog.querySelector("[data-add-current]");
-  const { html, label } = addButtonContent(state.product);
-  btn.innerHTML = html;
-  btn.setAttribute("aria-label", label);
+function showCredit(src) {
+  const caption = dialog.querySelector(".lightbox__credit");
+  const credit = creditFor(src);
+  caption.hidden = !credit;
+  if (!credit) return;
+  caption.innerHTML = `${L("الصورة", "Photo")}: <span dir="ltr"><a href="${credit.source}" target="_blank" rel="noopener">${credit.author}, ${credit.license}</a>, Wikimedia Commons</span>`;
 }
 
 function show(index) {
@@ -80,6 +85,7 @@ function show(index) {
   const img = dialog.querySelector(".lightbox__img");
   img.src = images[state.index];
   img.alt = L(`${name} – صورة ${state.index + 1}`, `${name} – photo ${state.index + 1}`);
+  showCredit(images[state.index]);
   dialog.querySelector(".lightbox__counter").textContent = `${state.index + 1} / ${images.length}`;
   dialog.querySelectorAll("[data-thumb]").forEach((t, i) => {
     t.setAttribute("aria-current", String(i === state.index));
@@ -103,7 +109,7 @@ export function openGallery(product, index = 0) {
     )
     .join("");
 
-  syncAddButton();
+  dialog.querySelector(".lightbox__ask").href = productEnquiryLink(product);
   show(index);
   document.body.classList.add("has-lightbox");
   dialog.showModal();

@@ -16,14 +16,12 @@ assets/
   js/main.js            Entry point (ES module) – wires up the modules below
   js/i18n.js            Language helper: L(arabic, english) picks text from <html lang>
   js/data/products.js   Product catalogue in both languages: names, categories, icons, photos
+  js/data/photo-credits.js  Credits for product photos taken from Wikimedia Commons
   js/modules/
     hub.js              Five in-page sections (#about #products #compliance #careers #order)
-    basket.js           The visitor's order list, shared by cards and the order form
-    catalog.js          Product filter + cards with "add to order"
-    gallery.js          Product photo lightbox (keyboard + swipe)
-    order.js            Order form, summary, WhatsApp hand-off
-    careers.js          Job application form, WhatsApp hand-off
-    forms.js            Shared validation + WhatsApp helper (company number lives here)
+    catalog.js          Product filter + cards with an "Ask on WhatsApp" link
+    gallery.js          Product photo lightbox (keyboard + swipe, photo credits)
+    whatsapp.js         WhatsApp links to the company number (number lives here)
     nav.js, carousel.js Mobile menu, partners carousel
   images/
     logo.png            Brand badge (transparent background)
@@ -48,6 +46,7 @@ python -m http.server 8000
 - **Language switch:** the bar at the top links the two pages and keeps the open section (e.g. `/#order` ↔ `/en/#order`).
 - **Products:** edit `assets/js/data/products.js` – the cards, filters and order form update together. To add photos, drop `<product-id>-01.jpg` etc. into `assets/images/products/` and set `images: photos("<product-id>", count)`.
 - **Sections:** link to `#about`, `#products`, `#compliance`, `#careers` or `#order` from anywhere and that tab opens in place.
-- **Forms:** orders and job applications open WhatsApp with a pre-filled message (no server needed). The number is `WHATSAPP_NUMBER` in `forms.js`.
+- **Ordering and careers:** both tabs offer a WhatsApp chat (with a pre-filled message) and a phone call; there are no forms. Product cards open a WhatsApp chat that names the product. The number is `WHATSAPP_NUMBER` in `whatsapp.js`.
+- **Photo credits:** photos downloaded from Wikimedia Commons are listed in `photo-credits.js` and credited in the gallery. CC BY / CC BY-SA photos must keep their credit.
 - **Partners carousel:** add or remove `<li>` items inside `.partners__track`. The carousel adapts automatically.
 - **Contact details:** the phone and WhatsApp number appear in the contact section, the footer and the floating button. Search for `966559354781` to update all of them.
