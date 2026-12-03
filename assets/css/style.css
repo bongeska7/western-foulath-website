@@ -589,6 +589,7 @@ a.topbar__item:hover { color: var(--white); }
   font-size: 12px;
   font-weight: 600;
 }
+.site-footer__cr { margin-top: 2px; font-weight: 500; opacity: 0.85; }
 
 /* ---------- Floating WhatsApp ---------- */
 .whatsapp-float {

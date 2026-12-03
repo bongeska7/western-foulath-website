@@ -3,3 +3,6 @@ Thumbs.db
 .vscode/
 assets/docs/
 assets/images/products/unused/
+
+# Client source documents (licences, IDs, signatures) - keep out of the public repo
+assets/information/

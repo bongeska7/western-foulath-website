@@ -7,7 +7,7 @@ export const CATEGORIES = [
   { id: "all", label: L("الكل", "All") },
   { id: "profiles", label: L("المقاطع والقضبان", "Sections & bars") },
   { id: "sheets", label: L("الصفائح والألواح", "Sheets & plates") },
-  { id: "mesh", label: L("الشبك والأسوار", "Mesh & fencing") },
+  { id: "mesh", label: L("الأسلاك والشبك", "Wire & mesh") },
   { id: "fabricated", label: L("منتجات مصنّعة", "Fabricated products") },
 ];
 
@@ -51,17 +51,25 @@ export const PRODUCTS = [
   {
     id: "solid-bars",
     category: "profiles",
-    name: L("القضبان الصماء", "Solid bars"),
-    desc: L("قضبان مصمتة لأعمال التصنيع والتشكيل.", "Solid steel bars for fabrication and forming."),
+    name: L("القضبان والأسياخ", "Bars & rods"),
+    desc: L("قضبان وأسياخ فولاذية مصمتة لأعمال التصنيع والتشكيل.", "Solid steel bars and rods for fabrication and forming."),
     icon: svg('<circle cx="24" cy="24" r="14" fill="currentColor" fill-opacity=".12"/><circle cx="24" cy="24" r="14"/>'),
   },
   {
     id: "plates",
     category: "sheets",
     name: L("الصفائح والألواح", "Sheets & plates"),
-    desc: L("صفائح فولاذية بسماكات متعددة، على شكل ألواح أو لفائف.", "Steel sheet in a range of thicknesses, as plates or coils."),
+    desc: L("صفائح وألواح فولاذية بسماكات ومقاسات متعددة.", "Steel sheets and plates in a range of thicknesses and sizes."),
     images: photos("plates", 2),
     icon: svg('<path d="M6 32l12-8h24l-12 8z"/><path d="M6 25l12-8h24l-12 8z"/><path d="M6 18l12-8h24l-12 8z"/>'),
+  },
+  {
+    id: "coils",
+    category: "sheets",
+    name: L("اللفائف الشريطية", "Steel coils & strips"),
+    desc: L("لفائف وشرائط فولاذية للتشكيل والتصنيع.", "Steel coils and slit strip for forming and fabrication."),
+    images: photos("coils", 3),
+    icon: svg('<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="6"/><path d="M24 8a16 16 0 0 1 16 16M24 13a11 11 0 0 1 11 11" stroke-opacity=".45"/>'),
   },
   {
     id: "corrugated",
@@ -71,17 +79,26 @@ export const PRODUCTS = [
     icon: svg('<path d="M5 28c3.2-8 6.4-8 9.6 0s6.4 8 9.6 0 6.4-8 9.6 0 6.4 8 9.6 0"/><path d="M5 34c3.2-8 6.4-8 9.6 0s6.4 8 9.6 0 6.4-8 9.6 0 6.4 8 9.6 0" stroke-opacity=".4"/>'),
   },
   {
+    id: "wire",
+    category: "mesh",
+    name: L("الأسلاك الفولاذية", "Steel wire"),
+    desc: L("أسلاك فولاذية للربط والتصنيع وإنتاج الشبك.", "Steel wire for binding, fabrication and mesh production."),
+    icon: svg('<path d="M8 24c0-6 5-10 10-10s8 4 8 10-3 10-8 10-10-4-10-10z" stroke-opacity=".45"/><path d="M16 24c0-6 5-10 10-10s8 4 8 10-3 10-8 10-10-4-10-10z" stroke-opacity=".7"/><path d="M24 24c0-6 5-10 10-10s8 4 8 10-3 10-8 10-10-4-10-10z"/>'),
+  },
+  {
     id: "fencing",
     category: "mesh",
     name: L("شبك الأسوار وملحقاتها", "Fence mesh & accessories"),
     desc: L("أنظمة أسوار متكاملة مع القوائم والملحقات.", "Complete fencing systems with posts and accessories."),
+    images: photos("fencing", 1),
     icon: svg('<path d="M8 8v34M40 8v34"/><path d="M8 14h32M8 22h32M8 30h32M8 38h32M16 14v24M24 14v24M32 14v24" stroke-width="1.5"/>'),
   },
   {
     id: "expanded-mesh",
     category: "mesh",
     name: L("الشبك المدرفل", "Expanded metal mesh"),
-    desc: L("شبك معدني ممدّد للممرات والحماية والتهوية.", "Expanded mesh for walkways, guarding and ventilation."),
+    desc: L("شبك معدني ممدّد للواجهات والممرات والحماية والتهوية.", "Expanded mesh for facades, walkways, guarding and ventilation."),
+    images: photos("expanded-mesh", 1),
     icon: svg('<path d="M6 16l6-6 6 6 6-6 6 6 6-6 6 6M6 16l6 6 6-6 6 6 6-6 6 6 6-6M6 28l6-6 6 6 6-6 6 6 6-6 6 6M6 28l6 6 6-6 6 6 6-6 6 6 6-6M6 40l6-6 6 6 6-6 6 6 6-6 6 6" stroke-width="1.5"/>'),
   },
   {
