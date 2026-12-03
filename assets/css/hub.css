@@ -527,6 +527,27 @@ button.product-card__media:focus-visible { outline: 3px solid var(--teal-light);
 .licence__meta dt { color: var(--text-muted, #6b7280); }
 .licence__meta dd { font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
 
+/* ---------- Markets and raw materials (About) ---------- */
+.reach {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 48px;
+  align-items: start;
+}
+.reach__lead { margin-bottom: 16px; color: var(--text-muted); }
+.reach__list { display: flex; flex-wrap: wrap; gap: 8px; }
+.reach__list li {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--navy);
+}
+.reach__list--codes li { display: inline-flex; align-items: baseline; gap: 8px; }
+.reach__list--codes abbr { font-weight: 700; color: var(--teal); text-decoration: none; }
+.reach__suppliers { margin-top: 22px; line-height: 1.8; }
+.reach__suppliers strong { color: var(--navy); font-weight: 600; }
+
 /* ---------- Careers ---------- */
 .careers {
   display: grid;
@@ -755,6 +776,7 @@ button.product-card__media:focus-visible { outline: 3px solid var(--teal-light);
   .request-type span { padding: 12px 4px; font-size: 13px; }
   .accordion__item p { padding-inline-start: 0; }
   .licences { grid-template-columns: minmax(0, 1fr); }
+  .reach { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .product-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .product-card { padding: 16px 14px 0; }
   .product-card__add { margin-inline: -14px; font-size: 13px; }

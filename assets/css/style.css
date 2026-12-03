@@ -443,6 +443,13 @@ a.topbar__item:hover { color: var(--white); }
 
 /* ---------- Partners carousel ---------- */
 .partners { padding-block: 40px; }
+.partners__heading {
+  margin-bottom: 22px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--navy);
+}
 
 .partners__inner {
   display: flex;
@@ -614,6 +621,7 @@ a.topbar__item:hover { color: var(--white); }
    Responsive
    ========================================================================== */
 @media (max-width: 1024px) {
+  .topbar__address { display: none; }
   .services__grid,
   .features { grid-template-columns: repeat(2, 1fr); }
   .site-footer__grid { grid-template-columns: 1fr 1fr; }
@@ -668,5 +676,6 @@ a.topbar__item:hover { color: var(--white); }
   .banner__text { font-size: 19px; }
   .contact::before { background-size: 90%; }
   .topbar__address { display: none; }
+  .topbar__email { display: none; }
   .whatsapp-float { width: 46px; height: 46px; font-size: 26px; bottom: 14px; inset-inline-end: 14px; }
 }
